@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#624096">
+  <meta name="description" content="Pembayaran tiket A Gala Mandopop Evening via QRIS — 24 Januari 2027 di NICE PIK2, Jakarta.">
+  <title>Pembayaran QRIS — A Gala Mandopop Evening</title>
+  <style>
+    :root{--purple:#624096;--purple-dark:#4d2f7c;--purple-soft:#f5f0fc;--ink:#292633;--muted:#77727f;--line:#e8e4ed;--bg:#f6f5f8;--red:#b42318}
+    *{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
+    button,input{font:inherit}
+    img{max-width:100%}
+    :focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+    .req{color:var(--red)}
+    .page{max-width:620px;min-height:100vh;margin:auto;background:#fff;padding-bottom:35px;box-shadow:0 0 24px #00000008}
+    .topbar{display:flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(110deg,var(--purple-dark),var(--purple));color:#fff;padding:17px 18px;text-align:center;font-size:14px;font-weight:800;letter-spacing:.4px}
+    .brand-logo{height:22px;width:auto;max-width:90px;object-fit:contain;flex:none}
+    main{padding:22px 16px}
+    .intro{text-align:center;margin:4px 0 21px}
+    .eyebrow{font-size:10px;font-weight:900;letter-spacing:2px;color:var(--purple);text-transform:uppercase}
+    h1{font-size:25px;line-height:1.2;margin:7px 0;color:#332347}
+    .intro p{font-size:12px;color:var(--muted);margin:7px auto 0;max-width:420px}
+    .panel{border:1px solid var(--line);border-radius:15px;background:#fff;margin-bottom:16px;overflow:hidden;box-shadow:0 5px 18px #34214d0a}
+    .panel-head{padding:14px 16px;background:#fbf9fe;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .panel-head h2{font-size:14px;margin:0;color:var(--purple-dark)}
+    .pill{font-size:9px;font-weight:900;letter-spacing:.5px;padding:5px 9px;border-radius:30px;color:var(--purple);background:#eee6f8}
+    .body{padding:15px 16px}
+    .event-poster{display:block;width:100%;max-height:230px;object-fit:contain;background:#faf8fd;border:1px solid var(--line);border-radius:11px;margin:0 0 13px}
+    .event-title{font-size:16px;font-weight:900;color:#38254f}
+    .event-meta{font-size:11px;color:var(--muted);margin-top:3px}
+    .rows{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:13px 0;padding:9px 0}
+    .row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:12px}
+    .row span:first-child{color:var(--muted)}
+    .row strong{text-align:right}
+    .total{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:900;color:var(--purple-dark);font-size:13px}
+    .total strong{font-size:21px;color:var(--purple)}
+    .customer{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+    .customer div{min-width:0}
+    .customer small{display:block;color:var(--muted);font-size:10px;margin-bottom:3px}
+    .customer strong{display:block;font-size:12px;overflow-wrap:anywhere}
+    .qr-body{text-align:center;padding:20px 16px}
+    .qr-body h2{margin:0;color:var(--purple-dark);font-size:18px}
+    .qr-body>p{font-size:11px;color:var(--muted);margin:6px auto 15px;max-width:410px}
+    .qr-box{width:min(100%,310px);min-height:300px;margin:auto;padding:13px;border-radius:19px;background:linear-gradient(140deg,#f2e7ff,#fff,#f9e5fb);border:1px solid #e6d5f4}
+    .qr-inner{min-height:272px;border:1px solid #eee5f5;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;padding:12px}
+    .qr-inner img{display:none;max-width:100%;width:260px;height:260px;object-fit:contain}
+    .qr-placeholder{font-size:12px;color:#766d80;line-height:1.6}
+    .qr-placeholder strong{display:block;color:var(--purple);font-size:14px;margin-bottom:7px}
+    .qr-caption{font-size:9px;font-weight:900;letter-spacing:1.1px;color:#79628f;margin-top:10px}
+    .amount{margin:16px auto 0;padding:13px;border-radius:11px;background:var(--purple-soft);max-width:340px}
+    .amount span{display:block;color:var(--muted);font-size:10px;font-weight:800}
+    .amount strong{display:block;color:var(--purple-dark);font-size:27px;margin-top:2px}
+    .instructions{font-size:11px;color:#5e5866;margin:0;padding-left:18px;text-align:left}
+    .instructions li{padding:3px 0}
+    .upload{padding:16px}
+    .upload label{display:block;font-size:12px;font-weight:800;margin-bottom:8px}
+    .file{width:100%;padding:11px;border:1px dashed #cfc2df;border-radius:9px;background:#fcfaff;font-size:11px}
+    .hint{font-size:10px;color:var(--muted);margin:7px 0 0}
+    .preview{display:none;max-width:180px;max-height:180px;object-fit:contain;border:1px solid var(--line);border-radius:9px;margin-top:12px;padding:4px}
+    .checks{display:grid;gap:11px;margin-top:17px;padding-top:14px;border-top:1px solid var(--line)}
+    .check{display:flex;align-items:flex-start;gap:9px;font-size:11px;color:#5c5663;line-height:1.5;cursor:pointer}
+    .check input{width:17px;height:17px;flex:none;margin:1px 0 0;accent-color:var(--purple);cursor:pointer}
+    .error{display:none;background:#fff0f0;color:var(--red);border:1px solid #f0cccc;padding:10px 12px;border-radius:9px;font-size:11px;margin-bottom:12px}
+    .actions{position:sticky;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#ffffffef;border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+    .btn{width:100%;min-height:48px;border:0;border-radius:10px;background:#b9a6d5;color:#fff;font-size:13px;font-weight:900;cursor:not-allowed;transition:background .25s,box-shadow .25s}
+    .btn.ready{background:var(--purple);cursor:pointer;box-shadow:0 6px 16px #62409630}
+    .btn.ready:hover{background:var(--purple-dark)}
+    .foot{text-align:center;font-size:10px;color:#938b9b;padding:13px 10px 0}
+
+    .processing-overlay{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;overflow:hidden;padding:24px;background:radial-gradient(circle at 18% 15%,#a78bfa 0,transparent 32%),radial-gradient(circle at 85% 80%,#ec8cf2 0,transparent 34%),linear-gradient(145deg,#17102c,#38205f 48%,#17102c);color:#fff;text-align:center}
+    .processing-overlay.show{display:flex;animation:overlayIn .55s ease both}
+    .processing-overlay:before,.processing-overlay:after{content:"";position:absolute;width:75vmax;height:75vmax;border:1px solid #ffffff18;border-radius:50%;animation:orbit 22s linear infinite}
+    .processing-overlay:after{width:55vmax;height:55vmax;animation-direction:reverse;animation-duration:17s}
+    .processing-card{position:relative;z-index:1;width:min(100%,440px);padding:34px 25px 30px;border:1px solid #ffffff35;border-radius:28px;background:linear-gradient(145deg,#ffffff20,#ffffff08);box-shadow:0 25px 90px #08031380;backdrop-filter:blur(18px)}
+    .processing-mark{width:76px;height:76px;margin:0 auto 20px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(145deg,#d9c5ff,#9c70e8);box-shadow:0 0 35px #c4a1ff75;font-size:34px;animation:markPulse 2s ease-in-out infinite}
+    .processing-kicker{font-size:10px;font-weight:900;letter-spacing:3px;color:#e7d8ff}
+    .processing-title{margin:10px 0 8px;font-size:clamp(25px,7vw,34px);line-height:1.12;font-weight:900;letter-spacing:-.7px}
+    .processing-desc{max-width:330px;margin:0 auto;color:#e5dcf4;font-size:13px;line-height:1.65}
+    .processing-ring{width:176px;height:176px;margin:27px auto 20px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#f0c7ff var(--progress,0%),#ffffff20 0);position:relative;box-shadow:0 0 45px #bd8cff35}
+    .processing-ring:before{content:"";position:absolute;inset:8px;border-radius:50%;background:#291744;border:1px solid #ffffff25}
+    .processing-time{position:relative;z-index:1}
+    .processing-time strong{display:block;font-size:38px;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:1px}
+    .processing-time span{display:block;margin-top:7px;color:#d9c9f0;font-size:9px;font-weight:800;letter-spacing:2px}
+    .processing-track{height:6px;overflow:hidden;border-radius:20px;background:#ffffff25;margin:0 auto 13px;max-width:310px}
+    .processing-track span{display:block;width:100%;height:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#c5a3ff,#ffb8e9);border-radius:20px;transition:transform .25s linear}
+    .processing-foot{font-size:10px;color:#d2c3e7;line-height:1.6}
+    .processing-badge{display:inline-flex;align-items:center;gap:7px;margin-top:19px;padding:8px 13px;border:1px solid #ffffff28;border-radius:30px;background:#ffffff10;font-size:10px;font-weight:800;color:#f2eaff}
+    .processing-dot{width:7px;height:7px;border-radius:50%;background:#9ef0bf;box-shadow:0 0 12px #9ef0bf;animation:dotBlink 1.2s ease infinite}
+    .redirect-fade{position:fixed;inset:0;z-index:10000;background:#17102c;opacity:0;pointer-events:none;transition:opacity .6s ease}
+    .redirect-fade.show{opacity:1}
+    @keyframes overlayIn{from{opacity:0}to{opacity:1}}
+    @keyframes orbit{to{transform:rotate(360deg)}}
+    @keyframes markPulse{50%{transform:translateY(-5px) scale(1.04);box-shadow:0 0 55px #d8b8ff}}
+    @keyframes dotBlink{50%{opacity:.35;transform:scale(.75)}}
+    @media(prefers-reduced-motion:reduce){.processing-overlay:before,.processing-overlay:after,.processing-mark,.processing-dot{animation:none}.processing-track span{transition:none}}
+    @media(max-width:390px){main{padding:18px 12px}.customer{grid-template-columns:1fr}.panel-head,.body,.upload{padding-left:13px;padding-right:13px}.qr-box{min-height:275px}.qr-inner{min-height:247px}}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <img class="brand-logo" src="logo.png" alt="" aria-hidden="true" onerror="this.remove()">
+      <span>A GALA MANDOPOP EVENING</span>
+    </header>
+    <main>
+      <div class="intro">
+        <div class="eyebrow">A Gala Mandopop Evening · 24 Januari 2027</div>
+        <h1>Selesaikan Pembayaran</h1>
+        <p>Periksa pesanan Anda, pindai QRIS sesuai nominal, lalu unggah bukti pembayaran.</p>
+      </div>
+
+      <div id="page-error" class="error" role="alert"></div>
+
+      <section class="panel" aria-labelledby="order-title">
+        <div class="panel-head"><h2 id="order-title">Ringkasan Pesanan</h2><span class="pill">PESANAN ANDA</span></div>
+        <div class="body">
+          <img class="event-poster" src="poster.png" alt="Poster A Gala Mandopop Evening" loading="lazy" decoding="async" onerror="this.remove()">
+          <div class="event-title">A Gala Mandopop Evening</div>
+          <div class="event-meta">24 Januari 2027 · NICE PIK2, Jakarta</div>
+          <div class="rows" id="order-items"></div>
+          <div class="row"><span>Jumlah tiket</span><strong id="ticket-count">-</strong></div>
+          <div class="total"><span>Total pembayaran</span><strong id="order-total">-</strong></div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="buyer-title">
+        <div class="panel-head"><h2 id="buyer-title">Data Pemesan</h2><span class="pill">DATA FORM</span></div>
+        <div class="body">
+          <div class="customer">
+            <div><small>Nama lengkap</small><strong id="buyer-name">-</strong></div>
+            <div><small>E-mail</small><strong id="buyer-email">-</strong></div>
+            <div><small>No. WhatsApp</small><strong id="buyer-phone">-</strong></div>
+            <div><small>Jenis identitas</small><strong id="buyer-id-type">-</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="qr-title">
+        <div class="qr-body">
+          <h2 id="qr-title">Pindai Kode QRIS</h2>
+          <p>Gunakan mobile banking atau dompet digital yang mendukung QRIS. Pastikan nominal yang dibayar sama dengan total pesanan.</p>
+          <div class="qr-box">
+            <div class="qr-inner">
+              <img id="qris-image" src="qris.png" alt="Kode QRIS resmi pembayaran A Gala Mandopop Evening" decoding="async">
+              <div id="qr-placeholder" class="qr-placeholder">
+                <strong>QRIS PEMBAYARAN</strong>
+                Kode QRIS belum dapat ditampilkan.
+              </div>
+            </div>
+            <div class="qr-caption">A GALA MANDOPOP EVENING</div>
+          </div>
+          <div class="amount"><span>TOTAL YANG HARUS DIBAYAR</span><strong id="qr-total">-</strong></div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="howto-title">
+        <div class="panel-head"><h2 id="howto-title">Cara Pembayaran</h2><span class="pill">PETUNJUK</span></div>
+        <div class="body">
+          <ol class="instructions">
+            <li>Buka aplikasi mobile banking atau e-wallet yang mendukung QRIS.</li>
+            <li>Pilih menu Scan/QRIS, lalu pindai kode QR di atas.</li>
+            <li>Periksa nama merchant dan pastikan nominal pembayaran sesuai.</li>
+            <li>Selesaikan pembayaran, kemudian unggah bukti transaksi pada bagian di bawah.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="proof-title">
+        <div class="panel-head"><h2 id="proof-title">Unggah Bukti Pembayaran</h2><span class="pill">VERIFIKASI</span></div>
+        <div class="upload">
+          <div id="upload-error" class="error" role="alert"></div>
+          <label for="proof-file">Foto / screenshot bukti pembayaran <span class="req">*</span></label>
+          <input class="file" type="file" id="proof-file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" required>
+          <p class="hint">Format JPG, PNG, atau WEBP. Maksimal 5 MB. Pastikan nominal dan status transaksi terlihat jelas.</p>
+          <img id="proof-preview" class="preview" alt="Pratinjau bukti pembayaran">
+          <div class="checks">
+            <label class="check"><input type="checkbox" id="check-amount"><span>Saya sudah membayar sesuai total pesanan yang tertera.</span></label>
+            <label class="check"><input type="checkbox" id="check-valid"><span>Saya menyatakan bukti pembayaran yang diunggah benar dan asli.</span></label>
+          </div>
+        </div>
+      </section>
+      <div class="foot">A Gala Mandopop Evening · 24 Januari 2027 · NICE PIK2, Jakarta</div>
+    </main>
+    <div class="actions">
+      <button id="confirm-button" class="btn" type="button" disabled>KONFIRMASI PEMBAYARAN</button>
+    </div>
+  </div>
+
+  <section id="processing-overlay" class="processing-overlay" role="status" aria-live="polite" aria-label="Pembayaran diproses, mohon tunggu">
+    <div class="processing-card">
+      <div class="processing-mark" aria-hidden="true">✦</div>
+      <div class="processing-kicker">A GALA MANDOPOP EVENING</div>
+      <h2 class="processing-title">Memproses Pembayaran</h2>
+      <p class="processing-desc">Bukti pembayaran Anda sedang kami proses. Mohon tunggu, jangan tutup halaman ini.</p>
+      <div id="processing-ring" class="processing-ring" style="--progress:0%">
+        <div class="processing-time">
+          <strong id="processing-countdown" aria-live="off">3:00</strong>
+          <span>MOHON TUNGGU</span>
+        </div>
+      </div>
+      <div class="processing-track"><span id="processing-progress"></span></div>
+      <div class="processing-foot">Pembayaran Anda sedang diverifikasi sistem.<br>Anda akan diarahkan otomatis setelah proses selesai.</div>
+      <div class="processing-badge"><i class="processing-dot"></i> MEMPROSES · MOHON TUNGGU</div>
+    </div>
+  </section>
+  <div id="redirect-fade" class="redirect-fade"></div>
+
+  <script src="sync.js"></script>
+  <script>
+    (() => {
+      "use strict";
+
+      const $ = id => document.getElementById(id);
+      const rupiah = value => new Intl.NumberFormat("id-ID", {
+        style: "currency", currency: "IDR", maximumFractionDigits: 0
+      }).format(Number(value) || 0);
+      const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[char]);
+      const safeCall = (fn, fallback) => {
+        try { return fn(); } catch (_) { return fallback; }
+      };
+
+      const EVENT = {
+        name: "A Gala Mandopop Evening",
+        date: "24 Januari 2027",
+        venue: "NICE PIK2, Jakarta"
+      };
+      const PROCESSING_MS = 180 * 1000;
+      const REDIRECT_URL = "success.html";
+
+      const Sync = window.ArtatixSync || null;
+      const order = (Sync && typeof Sync.readOrder === "function")
+        ? safeCall(() => Sync.readOrder(), null)
+        : null;
+      const customer = ((Sync && typeof Sync.readCustomer === "function")
+        ? safeCall(() => Sync.readCustomer(), null)
+        : null) || {};
+
+      /* ---------- Baca item pesanan ---------- */
+      const tickets = [];
+      let storedTotal = 0;
+
+      const readItems = items => {
+        (Array.isArray(items) ? items : []).forEach(it => {
+          if (!it) return;
+          const qty = Math.max(0, parseInt(it.qty, 10) || 0);
+          const price = Number(it.price !== undefined ? it.price : it.harga) || 0;
+          if (qty > 0 && price > 0) {
+            tickets.push({
+              name: String(it.name || it.jenis || "Tiket"),
+              quantity: qty,
+              price: price,
+              subtotal: price * qty
+            });
+          }
+        });
+      };
+
+      if (order) {
+        readItems(order.items);
+        if (Number(order.subtotal) > 0) storedTotal = Number(order.subtotal);
+      }
+      if (!tickets.length && customer.cart) {
+        readItems(customer.cart.items);
+        if (storedTotal <= 0 && Number(customer.cart.totalPrice) > 0) {
+          storedTotal = Number(customer.cart.totalPrice);
+        }
+      }
+
+      const count = tickets.reduce((sum, item) => sum + item.quantity, 0);
+      const total = storedTotal > 0
+        ? storedTotal
+        : tickets.reduce((sum, item) => sum + item.subtotal, 0);
+
+      /* ---------- Data pemesan ---------- */
+      const p = customer.purchaser || {};
+      const purchaser = {
+        fullName: customer.nama || p.fullName || "",
+        email: customer.email || p.email || "",
+        whatsapp: customer.wa || p.whatsapp || "",
+        identityType: customer.identitas || p.identityType || ""
+      };
+      const holders = Array.isArray(customer.holders) ? customer.holders : [];
+
+      const errorBox = $("page-error");
+      const uploadError = $("upload-error");
+      const confirmButton = $("confirm-button");
+
+      if (!tickets.length || count < 1 || !(total > 0) || !purchaser.fullName) {
+        errorBox.textContent = "Data pesanan tidak ditemukan. Silakan kembali ke halaman pemesanan.";
+        errorBox.style.display = "block";
+        return;
+      }
+
+      /* ---------- Render ringkasan ---------- */
+      $("ticket-count").textContent = count + " tiket";
+      $("order-total").textContent = rupiah(total);
+      $("qr-total").textContent = rupiah(total);
+      $("order-items").innerHTML = tickets.map(item =>
+        `<div class="row"><span>${escapeHtml(item.name)} × ${item.quantity}</span><strong>${rupiah(item.subtotal)}</strong></div>`
+      ).join("");
+
+      $("buyer-name").textContent = purchaser.fullName || "-";
+      $("buyer-email").textContent = purchaser.email || "-";
+      $("buyer-phone").textContent = purchaser.whatsapp || "-";
+      $("buyer-id-type").textContent = purchaser.identityType || "-";
+
+      /* ---------- Gambar QRIS ---------- */
+      const qrImage = $("qris-image");
+      const qrPlaceholder = $("qr-placeholder");
+      const showQris = ok => {
+        qrImage.style.display = ok ? "block" : "none";
+        qrPlaceholder.style.display = ok ? "none" : "block";
+      };
+
+      if (qrImage.complete) {
+        showQris(qrImage.naturalWidth > 0);
+      } else {
+        qrImage.addEventListener("load", () => showQris(true), { once: true });
+        qrImage.addEventListener("error", () => showQris(false), { once: true });
+      }
+
+      /* ---------- Upload bukti ---------- */
+      const fileInput = $("proof-file");
+      const preview = $("proof-preview");
+      const MAX_SIZE = 5 * 1024 * 1024;
+      const ALLOWED = ["image/jpeg", "image/png", "image/webp"];
+      let previewUrl = null;
+
+      const setPreview = file => {
+        if (previewUrl) { URL.revokeObjectURL(previewUrl); previewUrl = null; }
+        if (file) previewUrl = URL.createObjectURL(file);
+        preview.style.display = previewUrl ? "block" : "none";
+        if (previewUrl) preview.src = previewUrl;
+        else preview.removeAttribute("src");
+      };
+
+      const checkAmount = $("check-amount");
+      const checkValid = $("check-valid");
+
+      const updateButton = () => {
+        const ready = Boolean(
+          fileInput.files && fileInput.files.length &&
+          checkAmount.checked && checkValid.checked
+        );
+        confirmButton.disabled = !ready;
+        confirmButton.classList.toggle("ready", ready);
+      };
+
+      fileInput.addEventListener("change", () => {
+        uploadError.style.display = "none";
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) { setPreview(null); updateButton(); return; }
+        if (!ALLOWED.includes(file.type) || file.size === 0 || file.size > MAX_SIZE) {
+          fileInput.value = "";
+          setPreview(null);
+          uploadError.textContent = "File harus JPG, PNG, atau WEBP dengan ukuran maksimal 5 MB.";
+          uploadError.style.display = "block";
+          updateButton();
+          return;
+        }
+        setPreview(file);
+        updateButton();
+      });
+
+      checkAmount.addEventListener("change", updateButton);
+      checkValid.addEventListener("change", updateButton);
+
+      window.addEventListener("pagehide", () => {
+        if (previewUrl) { URL.revokeObjectURL(previewUrl); previewUrl = null; }
+      });
+
+      /* ---------- Submit ---------- */
+      let submitted = false;
+
+      confirmButton.addEventListener("click", () => {
+        if (submitted) return;
+        uploadError.style.display = "none";
+
+        const file = fileInput.files && fileInput.files[0];
+        if (!file || !checkAmount.checked || !checkValid.checked) {
+          uploadError.textContent = "Unggah bukti pembayaran dan centang kedua pernyataan terlebih dahulu.";
+          uploadError.style.display = "block";
+          updateButton();
+          return;
+        }
+
+        let orderId = "-";
+        try {
+          if (Sync && Sync.KEYS && Sync.KEYS.orderId) {
+            orderId = sessionStorage.getItem(Sync.KEYS.orderId) || "-";
+          }
+        } catch (_) { orderId = "-"; }
+
+        const submission = {
+          reference: "SP-" + Date.now().toString(36).toUpperCase(),
+          event: EVENT.name,
+          eventDate: EVENT.date,
+          venue: EVENT.venue,
+          totalAmount: total,
+          totalQuantity: count,
+          purchaser: purchaser,
+          holders: holders,
+          tickets: tickets,
+          proofFileName: file.name,
+          orderId: orderId,
+          paymentStatus: "pending_verification"
+        };
+
+        try {
+          if (Sync && typeof Sync.markPaymentSubmitted === "function") {
+            Sync.markPaymentSubmitted(submission);
+          } else {
+            sessionStorage.setItem("sp_payment_submission", JSON.stringify(submission));
+          }
+        } catch (_) {
+          uploadError.textContent = "Browser tidak dapat menyimpan data pembayaran. Coba gunakan browser lain.";
+          uploadError.style.display = "block";
+          return;
+        }
+
+        submitted = true;
+        confirmButton.disabled = true;
+        confirmButton.classList.remove("ready");
+        confirmButton.textContent = "KONFIRMASI TERCATAT";
+        fileInput.disabled = true;
+        checkAmount.disabled = true;
+        checkValid.disabled = true;
+        startProcessing();
+      });
+
+      /* ---------- Overlay pemrosesan ---------- */
+      function startProcessing() {
+        const overlay = $("processing-overlay");
+        const countdownEl = $("processing-countdown");
+        const ringEl = $("processing-ring");
+        const progressEl = $("processing-progress");
+        const fade = $("redirect-fade");
+
+        overlay.classList.add("show");
+        document.body.style.overflow = "hidden";
+
+        const startedAt = Date.now();
+        let timer = null;
+        let done = false;
+
+        const finish = () => {
+          if (done) return;
+          done = true;
+          if (timer) clearInterval(timer);
+          countdownEl.textContent = "✓";
+          ringEl.style.setProperty("--progress", "100%");
+          progressEl.style.transform = "scaleX(1)";
+          setTimeout(() => {
+            fade.classList.add("show");
+            setTimeout(() => window.location.replace(REDIRECT_URL), 600);
+          }, 450);
+        };
+
+        const tick = () => {
+          const elapsed = Date.now() - startedAt;
+          const pct = Math.min(100, (elapsed / PROCESSING_MS) * 100);
+          ringEl.style.setProperty("--progress", pct.toFixed(2) + "%");
+          progressEl.style.transform = "scaleX(" + (pct / 100).toFixed(4) + ")";
+
+          const remainingSec = Math.max(0, Math.ceil((PROCESSING_MS - elapsed) / 1000));
+          const m = Math.floor(remainingSec / 60);
+          const s = remainingSec % 60;
+          countdownEl.textContent = m + ":" + String(s).padStart(2, "0");
+
+          if (remainingSec <= 0) finish();
+        };
+
+        tick();
+        timer = setInterval(tick, 250);
+      }
+    })();
+  </script>
+</body>
+</html>
