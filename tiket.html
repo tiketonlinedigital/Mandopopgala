@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="id" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b5ed7">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, follow">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="Gala Mandopop">
+<meta name="description" content="Pilih tiket A Gala Mandopop Evening — Nusantara International Convention Exhibition, Jakarta, 24 Januari 2027.">
+<meta property="og:title" content="A Gala Mandopop Evening — Pilih Tiket">
+<meta property="og:description" content="Pilih tiket A Gala Mandopop Evening di Jakarta, 24 Januari 2027.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary">
+<title>A Gala Mandopop Evening — Pilih Tiket</title>
+<style>
+:root{
+  --primary:#0b5ed7;
+  --primary-dark:#084298;
+  --primary-light:#e8f0fe;
+  --ink:#1a1d21;
+  --ink-soft:#5a6472;
+  --ink-muted:#8892a0;
+  --line:#e5e9ef;
+  --line-soft:#eef1f4;
+  --bg:#f5f7f9;
+  --green:#0a9e5c;
+  --shadow-sm:0 1px 2px rgba(16,24,40,.04);
+  --shadow-lg:0 8px 28px rgba(11,94,215,.22);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Inter',Roboto,'Helvetica Neue',Arial,sans-serif;
+  color:var(--ink);
+  line-height:1.45;
+  padding-bottom:calc(180px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+button,select{font:inherit}
+.page{max-width:820px;margin:0 auto;background:#fff;min-height:100vh;width:100%}
+
+/* ── Event header ── */
+.event{padding:28px 26px 32px;font-size:20px}
+.event h1{font-size:26px;margin:0 0 8px;font-weight:700;letter-spacing:-.3px}
+.event p{margin:4px 0}
+
+/* ── Timer bar ── */
+.timer{background:var(--primary-dark);color:#fff;padding:10px 26px;display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:18px}
+.clock{display:flex;gap:6px;align-items:center;white-space:nowrap}
+.clock span{background:#e50076;border-radius:7px;padding:7px 9px;font-weight:700}
+.timer.expired{background:#c62828}
+.timer.expired .clock span{background:#7a1616}
+
+/* ── Steps ── */
+.steps{padding:30px 7% 48px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:center;font-size:17px;color:#999}
+.steps .active{color:var(--ink)}
+.bar{height:7px;border-radius:9px;background:#b9b9b9;margin-top:22px}
+.active .bar{background:var(--primary)}
+
+/* ── Ticket list ── */
+.ticket-list{padding:0 6% 34px}
+.section-title{display:flex;align-items:center;gap:18px;font-size:28px;margin:0 0 28px;font-weight:400}
+.ticket-icon{width:22px;height:48px;background:var(--primary);border-radius:7px;position:relative;flex:none}
+.ticket-icon:before,.ticket-icon:after{content:"";position:absolute;left:-3px;width:28px;height:12px;background:var(--primary);border-radius:4px}
+.ticket-icon:before{top:9px}
+.ticket-icon:after{bottom:9px}
+
+/* ── Ticket card ── */
+.ticket{border:1px solid var(--line);border-radius:16px;margin:0 0 24px;overflow:hidden;background:#fff;box-shadow:var(--shadow-sm)}
+.ticket-info{padding:34px 6.8% 30px;min-height:300px}
+.tag{display:inline-block;border:1px solid #bfc2c4;border-radius:8px;padding:5px 10px;color:#999;font-size:18px;margin-bottom:16px}
+.name{font-size:30px;font-weight:700;margin:0 0 20px;overflow-wrap:anywhere;letter-spacing:-.3px}
+.seating{font-size:20px;color:#777;margin:0 0 48px;overflow-wrap:anywhere}
+.note{font-size:18px;line-height:1.55;color:#777;margin:0;max-width:620px;overflow-wrap:anywhere}
+.ticket-bottom{border-top:3px dotted #c9c9c9;position:relative;padding:40px 6.8% 42px;min-height:170px}
+.ticket-bottom:before,.ticket-bottom:after{content:"";position:absolute;top:-30px;width:56px;height:56px;border:1px solid var(--line);border-radius:50%;background:#fff}
+.ticket-bottom:before{left:-30px}
+.ticket-bottom:after{right:-30px}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.price{font-size:29px;margin:0;font-weight:400}
+.status{font-size:19px;color:var(--green);font-weight:600;white-space:nowrap}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.availability{font-size:19px;line-height:1.5;margin:0;overflow-wrap:anywhere}
+.availability strong{color:var(--green)}
+.quantity{display:flex;align-items:center;gap:14px;font-size:19px;white-space:nowrap}
+select{font:19px Arial,sans-serif;border:1px solid #ddd;border-radius:9px;background:#f2f2f2;padding:13px 12px;min-width:88px;max-width:100%;min-height:44px;color:#111}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+
+/* ══════════════════════════════════════════════
+   BOTTOM SHEET — Rincian + Tombol bergerak bersama
+   ══════════════════════════════════════════════ */
+.bottom-sheet{
+  position:fixed;
+  left:0;right:0;bottom:0;
+  background:#fff;
+  border-radius:22px 22px 0 0;
+  box-shadow:0 -10px 40px rgba(16,24,40,.14);
+  z-index:100;
+  border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom);
+  transform:translateY(0);
+  transition:transform .32s cubic-bezier(.4,0,.2,1);
+  will-change:transform;
+  max-width:820px;
+  margin:0 auto;
+}
+.bottom-sheet.dragging{transition:none}
+
+/* Handle drag */
+.sheet-handle{
+  padding:10px 0 4px;
+  display:flex;justify-content:center;align-items:center;
+  cursor:grab;
+  touch-action:none;
+  user-select:none;-webkit-user-select:none;
+  background:transparent;
+  border:0;width:100%;
+}
+.sheet-handle:active,.sheet-handle.dragging{cursor:grabbing}
+.handle-bar{
+  width:44px;height:4px;border-radius:2px;
+  background:#d0d5dd;
+  transition:background .2s,width .25s cubic-bezier(.4,0,.2,1);
+}
+.sheet-handle:hover .handle-bar,
+.sheet-handle.dragging .handle-bar{
+  background:var(--primary);
+  width:56px;
+}
+
+/* Toggle row */
+.details{
+  display:flex;align-items:center;gap:12px;
+  width:100%;padding:12px 20px;
+  background:transparent;border:0;
+  color:var(--ink);font-size:15px;font-weight:600;
+  text-align:left;cursor:pointer;
+  transition:background .15s;
+}
+.details:hover{background:#fafbfc}
+.details-icon{width:20px;height:20px;color:var(--primary);flex-shrink:0}
+.details-label{flex:1}
+.details-badge{
+  display:inline-flex;align-items:center;
+  padding:3px 9px;border-radius:999px;
+  background:var(--primary-light);color:var(--primary);
+  font-size:12px;font-weight:700;line-height:1.4;
+  animation:badgePop .25s ease;
+}
+.details-badge[hidden]{display:none}
+@keyframes badgePop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.chevron{
+  font-size:22px;font-weight:300;line-height:1;
+  color:var(--ink-muted);
+  transition:transform .3s cubic-bezier(.4,0,.2,1);
+}
+.details[aria-expanded="true"] .chevron{transform:rotate(90deg)}
+
+/* Summary — grid animation */
+.summary-wrapper{
+  display:grid;
+  grid-template-rows:0fr;
+  transition:grid-template-rows .35s cubic-bezier(.4,0,.2,1);
+}
+.summary-wrapper.open{grid-template-rows:1fr}
+.summary-inner{overflow:hidden}
+.summary{padding:0 20px;max-height:40vh;overflow-y:auto;overscroll-behavior:contain}
+.summary::-webkit-scrollbar{width:6px}
+.summary::-webkit-scrollbar-thumb{background:#d0d5dd;border-radius:3px}
+.summary-empty{
+  padding:20px 0 14px;text-align:center;
+  color:var(--ink-muted);font-size:14px;
+}
+.summary-item{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  gap:12px;padding:13px 0;
+  border-bottom:1px dashed var(--line);
+}
+.summary-item:last-of-type{border-bottom:0}
+.summary-item-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.summary-item-name{font-weight:600;font-size:14px;color:var(--ink)}
+.summary-item-price{font-size:12px;color:var(--ink-muted)}
+.summary-item-subtotal{font-weight:600;font-size:14px;color:var(--ink);white-space:nowrap}
+.summary-total{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 0 18px;
+  border-top:1px solid var(--line-soft);
+  font-size:14px;color:var(--ink-soft);
+}
+.summary-total strong{font-size:16px;color:var(--primary);font-weight:700}
+
+/* Action bar */
+.order-actions{
+  display:flex;align-items:center;gap:14px;
+  padding:12px 16px 14px;
+  border-top:1px solid var(--line-soft);
+  background:#fff;
+}
+.action-total{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.action-label{
+  font-size:11px;font-weight:600;text-transform:uppercase;
+  letter-spacing:.6px;color:var(--ink-muted);
+}
+.action-value{
+  font-size:17px;font-weight:700;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+/* Premium button — Beli Tiket */
+.fab{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:52px;padding:0 24px;
+  border:0;border-radius:12px;
+  background:linear-gradient(135deg,#1470e8 0%,#0b5ed7 50%,#084298 100%);
+  color:#fff;font-size:15px;font-weight:700;letter-spacing:.2px;
+  cursor:pointer;flex-shrink:0;white-space:nowrap;
+  box-shadow:var(--shadow-lg),inset 0 1px 0 rgba(255,255,255,.15);
+  transition:all .2s ease;
+  position:relative;
+}
+.fab svg{width:18px;height:18px;flex-shrink:0;transition:transform .2s}
+.fab:not(:disabled):hover{
+  transform:translateY(-1px);
+  box-shadow:0 10px 28px rgba(11,94,215,.32),inset 0 1px 0 rgba(255,255,255,.2);
+}
+.fab:not(:disabled):hover svg{transform:translateX(2px)}
+.fab:not(:disabled):active{transform:translateY(0);box-shadow:0 4px 12px rgba(11,94,215,.28)}
+.fab:disabled{
+  background:#e4e8ee;color:var(--ink-muted);
+  box-shadow:none;cursor:not-allowed;
+}
+.fab.loading{pointer-events:none}
+.fab.loading svg{display:none}
+.fab.loading::after{
+  content:'';width:16px;height:16px;
+  border:2px solid rgba(255,255,255,.3);
+  border-top-color:#fff;border-radius:50%;
+  animation:spin .7s linear infinite;margin-left:2px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── Responsive ── */
+@media(max-width:560px){
+  .event{padding:20px 18px 24px;font-size:18px}
+  .event h1{font-size:23px}
+  .timer{font-size:16px;align-items:flex-start;flex-direction:column;gap:8px;padding:13px 18px}
+  .clock span{padding:6px 7px}
+  .steps{grid-template-columns:repeat(4,minmax(0,1fr));padding:22px 4% 30px;gap:6px;font-size:12px}
+  .bar{margin-top:17px}
+  .ticket-list{padding:0 14px 24px}
+  .section-title{font-size:23px;margin-bottom:20px}
+  .ticket{border-radius:13px;margin-bottom:18px}
+  .ticket-info{padding:23px 18px 22px;min-height:0}
+  .tag{font-size:14px;margin-bottom:12px}
+  .name{font-size:24px;margin-bottom:14px}
+  .seating{font-size:15px;margin-bottom:25px}
+  .note{font-size:15px}
+  .ticket-bottom{padding:26px 18px 24px;min-height:0}
+  .ticket-bottom:before,.ticket-bottom:after{width:42px;height:42px;top:-22px}
+  .ticket-bottom:before{left:-23px}
+  .ticket-bottom:after{right:-23px}
+  .price-row{align-items:flex-start;flex-direction:column;gap:5px;margin-bottom:14px}
+  .price{font-size:23px}
+  .status{font-size:15px}
+  .controls{align-items:center;flex-wrap:wrap;gap:10px}
+  .availability{font-size:14px;flex:1 1 130px}
+  .quantity{font-size:15px;gap:8px}
+  select{font-size:16px;min-width:68px;padding:10px 8px}
+
+  .details{padding:10px 16px;font-size:14px;gap:10px}
+  .details-icon{width:18px;height:18px}
+  .summary{padding:0 16px}
+  .order-actions{padding:10px 14px 12px;gap:12px}
+  .action-label{font-size:10px}
+  .action-value{font-size:15px}
+  .fab{height:48px;padding:0 18px;font-size:14px}
+  body{padding-bottom:calc(160px + env(safe-area-inset-bottom))}
+}
+@media(max-width:360px){
+  .clock{gap:4px;font-size:14px}
+  .clock span{padding:5px 6px}
+  .steps{font-size:11px}
+  .price{font-size:21px}
+  .ticket-bottom{padding-left:14px;padding-right:14px}
+  .fab{height:46px;padding:0 14px;font-size:13px}
+  .action-value{font-size:14px}
+}
+</style>
+</head>
+<body>
+<main class="page" id="main-content">
+  <section class="event" aria-label="Informasi acara">
+    <h1>A Gala Mandopop Evening</h1>
+    <p>Nusantara International Convention Exhibition, Jakarta</p>
+    <p><time datetime="2027-01-24">24 Januari 2027</time></p>
+  </section>
+
+  <div class="timer" id="timerBar">
+    <span id="timerLabel">Harap selesaikan pembelian Anda sebelum</span>
+    <span class="clock" id="clock" aria-label="0 jam 14 menit 35 detik">
+      <span id="clkH">00</span>:<span id="clkM">14</span>:<span id="clkS">35</span>
+    </span>
+  </div>
+
+  <nav class="steps" aria-label="Tahapan pemesanan">
+    <div class="active" aria-current="step">Akses<div class="bar"></div></div>
+    <div class="active" aria-current="step">Pesanan<div class="bar"></div></div>
+    <div>Informasi<br>Pembayaran<div class="bar"></div></div>
+    <div>Selesai<div class="bar"></div></div>
+  </nav>
+
+  <section class="ticket-list" aria-label="Pilihan tiket">
+    <h2 class="section-title"><span class="ticket-icon" aria-hidden="true"></span>Pilih Tiket</h2>
+    <div id="tickets"></div>
+  </section>
+</main>
+
+<!-- ═══════════════════════════════════════════════════════
+     BOTTOM SHEET — Rincian + Tombol (bergerak bersama)
+     ═══════════════════════════════════════════════════════ -->
+<aside class="bottom-sheet" id="bottomSheet" aria-label="Rincian pembelian">
+  <div class="sheet-handle" id="sheetHandle" role="button" tabindex="0" aria-label="Geser atau klik untuk membuka rincian pembelian">
+    <span class="handle-bar"></span>
+  </div>
+
+  <button class="details" id="detailsToggle" type="button" aria-expanded="false" aria-controls="summary">
+    <span class="details-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1a2 2 0 0 0 0 4v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2 2 0 0 0 0-4V9z"/>
+        <path d="M9 7v10"/>
+      </svg>
+    </span>
+    <span class="details-label">Rincian Pembelian</span>
+    <span class="details-badge" id="detailsBadge" hidden>0 tiket</span>
+    <span class="chevron" aria-hidden="true">›</span>
+  </button>
+
+  <div class="summary-wrapper" id="summaryWrapper">
+    <div class="summary-inner">
+      <div class="summary" id="summary" aria-live="polite">
+        <div class="summary-empty">Belum ada tiket dipilih.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="order-actions">
+    <div class="action-total">
+      <span class="action-label">Total Pembayaran</span>
+      <strong class="action-value" id="actionTotal">IDR 0</strong>
+    </div>
+    <button class="fab" id="buyButton" type="button" disabled>
+      <span class="fab-label">Beli Tiket</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h14M12 5l7 7-7 7"/>
+      </svg>
+    </button>
+  </div>
+</aside>
+
+<noscript>
+  <div style="position:fixed;top:0;left:0;right:0;background:#fef3c7;color:#92400e;padding:.75rem;text-align:center;font-size:.875rem;z-index:9999">
+    Pemilihan tiket memerlukan JavaScript. Aktifkan JavaScript untuk melihat pilihan tiket dan melanjutkan pemesanan.
+  </div>
+</noscript>
+
+<script src="sync.js"></script>
+<script>
+(() => {
+  'use strict';
+
+  const TICKETS = [
+    {id:'super-vip', name:'SUPER VIP', price:4800000, status:'Available', max:5, extra:'Includes snacks & drink'},
+    {id:'diamond-vip', name:'DIAMOND VIP', price:3540000, status:'Available', max:5},
+    {id:'platinum', name:'PLATINUM', price:2940000, status:'Available', max:5},
+    {id:'gold', name:'GOLD', price:2520000, status:'Available', max:5},
+    {id:'silver', name:'SILVER', price:1980000, status:'Available', max:5},
+    {id:'bronze', name:'BRONZE', price:1500000, status:'Available', max:5},
+    {id:'green', name:'GREEN', price:1260000, status:'Available', max:5}
+  ];
+  const TIMER_KEY = 'sp_ticket_timer_end';
+  const TIMER_DURATION = 14 * 60 + 35;
+  const REDIRECT_URL = 'form.html';
+  const EVENT_NAME = 'A Gala Mandopop Evening';
+
+  const $ = id => document.getElementById(id);
+  const rupiah = n => 'IDR ' + Number(n).toLocaleString('id-ID');
+  const pad2 = n => String(n).padStart(2, '0');
+
+  const ticketRoot = $('tickets');
+  const summary = $('summary');
+  const summaryWrapper = $('summaryWrapper');
+  const buyButton = $('buyButton');
+  const buyLabel = buyButton.querySelector('.fab-label');
+  const toggle = $('detailsToggle');
+  const detailsBadge = $('detailsBadge');
+  const actionTotal = $('actionTotal');
+  const sheet = $('bottomSheet');
+  const handle = $('sheetHandle');
+  const clock = $('clock');
+  const clkH = $('clkH');
+  const clkM = $('clkM');
+  const clkS = $('clkS');
+  const timerLabel = $('timerLabel');
+  const timerBar = $('timerBar');
+
+  const quantities = {};
+  let expired = false;
+  let currentSelection = [];
+  let currentQty = 0;
+  let currentTotal = 0;
+  let isOpen = false;
+
+  /* ── Sheet control ── */
+  const openSheet = () => {
+    isOpen = true;
+    summaryWrapper.classList.add('open');
+    toggle.setAttribute('aria-expanded', 'true');
+  };
+  const closeSheet = () => {
+    isOpen = false;
+    summaryWrapper.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  };
+  const toggleSheet = () => {
+    if (isOpen) closeSheet();
+    else openSheet();
+  };
+
+  /* ── Build ticket cards ── */
+  const renderTickets = () => {
+    const frag = document.createDocumentFragment();
+    TICKETS.forEach(t => {
+      const card = document.createElement('article');
+      card.className = 'ticket';
+
+      const info = document.createElement('div');
+      info.className = 'ticket-info';
+      const tag = document.createElement('span');
+      tag.className = 'tag';
+      tag.textContent = 'Regular';
+      const name = document.createElement('h3');
+      name.className = 'name';
+      name.textContent = t.name;
+      const seating = document.createElement('p');
+      seating.className = 'seating';
+      seating.textContent = 'NUMBERED SEATING';
+      const note = document.createElement('p');
+      note.className = 'note';
+      note.innerHTML = (t.extra ? t.extra + '<br><br>' : '') + 'Ticket price includes tax &amp; ticket processing fee<br>20%';
+      info.append(tag, name, seating, note);
+
+      const bottom = document.createElement('div');
+      bottom.className = 'ticket-bottom';
+
+      const priceRow = document.createElement('div');
+      priceRow.className = 'price-row';
+      const price = document.createElement('p');
+      price.className = 'price';
+      price.textContent = rupiah(t.price);
+      const status = document.createElement('span');
+      status.className = 'status';
+      status.textContent = t.status;
+      priceRow.append(price, status);
+
+      const controls = document.createElement('div');
+      controls.className = 'controls';
+      const availability = document.createElement('p');
+      availability.className = 'availability';
+      availability.innerHTML = 'Ketersediaan: <strong>' + t.status + '</strong>';
+
+      const label = document.createElement('label');
+      label.className = 'quantity';
+      label.htmlFor = 'qty-' + t.id;
+      label.append(document.createTextNode('Jumlah'));
+
+      const select = document.createElement('select');
+      select.id = 'qty-' + t.id;
+      select.setAttribute('aria-label', 'Jumlah tiket ' + t.name);
+      for (let i = 0; i <= t.max; i++) {
+        const option = document.createElement('option');
+        option.value = String(i);
+        option.textContent = String(i);
+        if (i === 0) option.selected = true;
+        select.append(option);
+      }
+      quantities[t.id] = select;
+      select.addEventListener('change', update);
+      label.append(select);
+
+      controls.append(availability, label);
+      bottom.append(priceRow, controls);
+      card.append(info, bottom);
+      frag.append(card);
+    });
+    ticketRoot.append(frag);
+  };
+
+  /* ── Update state + UI ── */
+  const update = () => {
+    currentSelection = TICKETS.filter(t => quantities[t.id] && Number(quantities[t.id].value) > 0);
+    currentQty = currentSelection.reduce((sum, t) => sum + Number(quantities[t.id].value), 0);
+    currentTotal = currentSelection.reduce((sum, t) => sum + t.price * Number(quantities[t.id].value), 0);
+
+    /* Badge */
+    if (currentQty > 0) {
+      detailsBadge.textContent = currentQty + ' tiket';
+      detailsBadge.hidden = false;
+    } else {
+      detailsBadge.hidden = true;
+    }
+
+    /* Total di action bar */
+    actionTotal.textContent = rupiah(currentTotal);
+
+    /* Button state */
+    buyButton.disabled = currentQty === 0 || expired;
+
+    /* Empty */
+    if (!currentQty) {
+      summary.innerHTML = '<div class="summary-empty">Belum ada tiket dipilih.</div>';
+      if (isOpen) closeSheet();
+      return;
+    }
+
+    /* Items */
+    let html = '';
+    currentSelection.forEach(t => {
+      const qty = Number(quantities[t.id].value);
+      html += `
+        <div class="summary-item">
+          <div class="summary-item-info">
+            <span class="summary-item-name">${t.name}</span>
+            <span class="summary-item-price">${rupiah(t.price)} × ${qty}</span>
+          </div>
+          <span class="summary-item-subtotal">${rupiah(t.price * qty)}</span>
+        </div>`;
+    });
+    html += `
+      <div class="summary-total">
+        <span>Total ${currentQty} tiket</span>
+        <strong>${rupiah(currentTotal)}</strong>
+      </div>`;
+    summary.innerHTML = html;
+  };
+
+  /* ── Toggle via klik tombol ── */
+  toggle.addEventListener('click', toggleSheet);
+
+  /* ── Gesture drag pada handle (naik/turun) ── */
+  let dragStartY = null;
+  let dragMoved = false;
+
+  handle.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    dragStartY = e.clientY;
+    dragMoved = false;
+    handle.classList.add('dragging');
+    sheet.classList.add('dragging');
+    try { handle.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+
+  handle.addEventListener('pointermove', e => {
+    if (dragStartY === null) return;
+    const dy = e.clientY - dragStartY;
+    if (!dragMoved && Math.abs(dy) > 6) dragMoved = true;
+    if (!dragMoved) return;
+    if (e.cancelable) e.preventDefault();
+    /* Feedback visual ringan: dorong sheet turun jika drag ke bawah */
+    const feedback = dy > 0 ? Math.min(dy * 0.35, 40) : 0;
+    sheet.style.transform = 'translateY(' + feedback + 'px)';
+  });
+
+  const endDrag = e => {
+    if (dragStartY === null) return;
+    const dy = e.clientY - dragStartY;
+    dragStartY = null;
+    handle.classList.remove('dragging');
+    sheet.classList.remove('dragging');
+    sheet.style.transform = '';
+    try { handle.releasePointerCapture(e.pointerId); } catch (_) {}
+
+    if (!dragMoved) {
+      toggleSheet();
+      return;
+    }
+    if (dy < -30) openSheet();
+    else if (dy > 30) closeSheet();
+  };
+  handle.addEventListener('pointerup', endDrag);
+  handle.addEventListener('pointercancel', e => {
+    if (dragStartY === null) return;
+    dragStartY = null;
+    handle.classList.remove('dragging');
+    sheet.classList.remove('dragging');
+    sheet.style.transform = '';
+  });
+
+  /* Keyboard support untuk handle */
+  handle.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      toggleSheet();
+    }
+  });
+
+  /* ── Submit + Redirect mulus ke form.html ── */
+  const saveAndRedirect = () => {
+    if (buyButton.disabled || expired) return;
+
+    /* 1) Simpan data */
+    const orderItems = currentSelection.map(t => ({
+      name: t.name,
+      price: t.price,
+      qty: Number(quantities[t.id].value)
+    }));
+    const orderData = {
+      eventName: EVENT_NAME,
+      items: orderItems,
+      subtotal: currentTotal,
+      totalQty: currentQty
+    };
+    try {
+      if (window.ArtatixSync && typeof window.ArtatixSync.saveOrder === 'function') {
+        window.ArtatixSync.saveOrder(orderData);
+      } else {
+        sessionStorage.setItem('sp_order', JSON.stringify(orderData));
+      }
+      if (orderItems.length === 1) {
+        sessionStorage.setItem('loketTicketSelection', JSON.stringify({
+          ticketName: orderItems[0].name,
+          unitPrice: orderItems[0].price,
+          quantity: orderItems[0].qty
+        }));
+      }
+    } catch (_) {}
+
+    /* 2) Loading state di tombol */
+    buyButton.classList.add('loading');
+    buyButton.disabled = true;
+    if (buyLabel) buyLabel.textContent = 'Memproses...';
+
+    /* 3) Redirect mulus */
+    setTimeout(() => {
+      window.location.href = REDIRECT_URL;
+    }, 400);
+  };
+
+  buyButton.addEventListener('click', saveAndRedirect);
+
+  /* ── Timer ── */
+  const renderClock = remaining => {
+    const h = Math.floor(remaining / 3600);
+    const m = Math.floor((remaining % 3600) / 60);
+    const s = remaining % 60;
+    clkH.textContent = pad2(h);
+    clkM.textContent = pad2(m);
+    clkS.textContent = pad2(s);
+    clock.setAttribute('aria-label', h + ' jam ' + m + ' menit ' + s + ' detik');
+  };
+
+  const setExpiredUI = () => {
+    expired = true;
+    buyButton.disabled = true;
+    Object.values(quantities).forEach(sel => { sel.disabled = true; });
+    timerBar.classList.add('expired');
+    timerLabel.textContent = 'Waktu pembelian habis.';
+    clock.textContent = 'Silakan muat ulang halaman';
+    clock.setAttribute('aria-label', 'Waktu pembelian habis, silakan muat ulang halaman');
+    summary.innerHTML = '<div class="summary-empty">Waktu pembelian habis. Silakan muat ulang halaman untuk memesan tiket.</div>';
+    openSheet();
+    actionTotal.textContent = '—';
+    if (buyLabel) buyLabel.textContent = 'Waktu Habis';
+  };
+
+  const startTimer = () => {
+    let endTime;
+    try {
+      const stored = Number(sessionStorage.getItem(TIMER_KEY));
+      if (stored && stored > Date.now() && (stored - Date.now()) <= TIMER_DURATION * 1000) {
+        endTime = stored;
+      } else {
+        endTime = Date.now() + TIMER_DURATION * 1000;
+        sessionStorage.setItem(TIMER_KEY, String(endTime));
+      }
+    } catch (_) {
+      endTime = Date.now() + TIMER_DURATION * 1000;
+    }
+
+    let timerId = null;
+    let timerDone = false;
+
+    const tick = () => {
+      if (timerDone) return;
+      const remaining = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
+      renderClock(remaining);
+      if (remaining <= 0) {
+        timerDone = true;
+        if (timerId) clearInterval(timerId);
+        setExpiredUI();
+      }
+    };
+
+    tick();
+    if (!timerDone) timerId = setInterval(tick, 1000);
+  };
+
+  /* ── Init ── */
+  renderTickets();
+  update();
+  startTimer();
+})();
+</script>
+</body>
+</html>
