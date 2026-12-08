@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1769d2">
+  <meta name="description" content="Informasi status pembayaran tiket dan konfirmasi melalui WhatsApp admin.">
+  <title>Status Pesanan — A Gala Mandopop Evening</title>
+  <style>
+:root{color-scheme:light;--navy:#102a56;--blue:#1769d2;--blue-dark:#0d4fa8;--sky:#eaf3ff;--text:#172b4d;--muted:#61718a;--line:#d8e5f5;--white:#fff}
+*{box-sizing:border-box}
+html{min-height:100%;background:#f3f7fc}
+body{margin:0;min-height:100vh;padding:24px 16px;display:grid;place-items:center;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:radial-gradient(ellipse at top left,#e1efff 0,transparent 45%),linear-gradient(135deg,#f8fbff,#edf3fb)}
+.page{width:min(100%,620px)}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 2px 18px;color:var(--navy);font-size:.78rem;letter-spacing:.1em;font-weight:800;text-transform:uppercase}
+.brand span:last-child{color:var(--blue)}
+.card{overflow:hidden;border:1px solid var(--line);border-radius:24px;background:rgba(255,255,255,.96);box-shadow:0 24px 70px rgba(16,42,86,.12)}
+.topline{height:5px;background:linear-gradient(90deg,var(--navy),var(--blue),#67b5ff)}
+.content{padding:clamp(24px,6vw,42px)}
+.status{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid #c9dcf7;border-radius:999px;background:var(--sky);color:var(--blue-dark);font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.dot{width:8px;height:8px;border-radius:50%;background:#f0a429;box-shadow:0 0 0 4px rgba(240,164,41,.14)}
+h1{margin:22px 0 14px;font-size:clamp(1.8rem,6vw,2.65rem);line-height:1.1;letter-spacing:-.04em;color:var(--navy)}
+h1 em{color:var(--blue);font-style:normal}
+.lead{margin:0;color:var(--muted);font-size:1rem;line-height:1.75}
+.notice{display:flex;align-items:flex-start;gap:13px;margin:24px 0;padding:17px 18px;border:1px solid #d6e5f8;border-radius:15px;background:#f5f9ff}
+.notice-icon{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:10px;background:#e4efff;color:var(--blue);font-size:1.1rem;font-weight:900}
+.notice strong{display:block;margin:1px 0 5px;font-size:.95rem;color:var(--navy)}
+.notice p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.6}
+.steps{display:grid;gap:12px;margin:0 0 25px;padding:0;list-style:none}
+.steps li{display:flex;align-items:flex-start;gap:12px;color:#344765;font-size:.92rem;line-height:1.55}
+.stepper{padding:16px 6% 18px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;text-align:center;font-size:12px;color:#a9b8d0;border-bottom:1px solid var(--line)}
+.stepper .active{color:var(--navy);font-weight:600}
+.stepper .bar{height:5px;border-radius:9px;background:#cbd2dc;margin-top:10px}
+.stepper .active .bar{background:var(--blue)}
+.num{display:grid;place-items:center;flex:0 0 26px;height:26px;border-radius:50%;background:#e8f1ff;color:var(--blue);font-size:.8rem;font-weight:800}
+.button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:15px 18px;border-radius:14px;background:linear-gradient(135deg,#247be5,var(--blue-dark));color:#fff;text-decoration:none;text-align:center;font-weight:800;box-shadow:0 10px 26px rgba(23,105,210,.22);transition:transform .18s ease,filter .18s ease}
+.button:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.button:focus-visible{outline:3px solid #7bb8ff;outline-offset:4px}
+.phone{margin:12px 0 0;text-align:center;color:var(--muted);font-size:.86rem}
+.phone strong{color:var(--navy);letter-spacing:.03em}
+.footer{margin:18px 8px 0;text-align:center;color:#61718a;font-size:.76rem;line-height:1.6}
+@media(max-width:480px){body{padding:18px 12px}.brand{font-size:.68rem;letter-spacing:.06em}.content{padding:24px 20px}.lead{font-size:.94rem}.stepper{grid-template-columns:repeat(4,minmax(0,1fr));padding:12px 4% 14px;gap:6px;font-size:10px}.stepper .bar{margin-top:8px;height:4px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+  <main class="page">
+    <div class="brand"><span>Informasi Pembayaran</span><span>Butuh Bantuan?</span></div>
+    <section class="card" aria-labelledby="page-title">
+      <div class="topline"></div>
+      <nav class="stepper" aria-label="Tahapan pemesanan">
+        <div class="active">Akses<div class="bar"></div></div>
+        <div class="active">Pesanan<div class="bar"></div></div>
+        <div class="active">Informasi<br>Pembayaran<div class="bar"></div></div>
+        <div class="active" aria-current="step">Selesai<div class="bar"></div></div>
+      </nav>
+      <div class="content">
+        <div class="status"><span class="dot" aria-hidden="true"></span> Status: Pending</div>
+        <h1 id="page-title">Mohon <em>Maaf</em></h1>
+        <p class="lead" id="statusLead">
+          Bukti pembayaran telah diterima untuk pemeriksaan manual. Status pembayaran masih <strong>pending</strong> dan belum terverifikasi.
+          Silakan hubungi admin untuk konfirmasi.
+        </p>
+        <div class="notice" style="margin-top:14px" aria-label="Ringkasan pesanan">
+          <div>
+            <strong id="eventName">A Gala Mandopop Evening</strong>
+            <p id="orderSummary" style="margin-top:8px;line-height:1.7">Memuat ringkasan pesanan…</p>
+          </div>
+        </div>
+
+        <div class="notice" role="note">
+          <div class="notice-icon" aria-hidden="true">!</div>
+          <div>
+            <strong>Pembayaran belum terkonfirmasi</strong>
+            <p>Jangan melakukan pembayaran ulang sebelum mendapatkan arahan dari admin. Siapkan bukti pembayaran jika Anda sudah melakukan transfer atau scan QRIS.</p>
+          </div>
+        </div>
+
+        <ul class="steps" aria-label="Langkah konfirmasi">
+          <li><span class="num">1</span><span>Tekan tombol WhatsApp di bawah untuk menghubungi admin.</span></li>
+          <li><span class="num">2</span><span>Sampaikan nomor pesanan atau data pembelian tiket Anda.</span></li>
+          <li><span class="num">3</span><span>Jika sudah membayar, kirimkan bukti pembayaran untuk diperiksa oleh admin.</span></li>
+        </ul>
+
+        <a class="button" href="https://wa.me/6282372511525?text=Halo%20Admin%2C%20saya%20ingin%20mengonfirmasi%20pembayaran%20tiket%20yang%20masih%20berstatus%20pending%20karena%20QRIS%20telah%20kedaluwarsa." target="_blank" rel="noopener noreferrer" aria-label="Konfirmasi pembayaran melalui WhatsApp admin">
+          <span aria-hidden="true">✆</span> KONFIRMASI VIA WHATSAPP
+        </a>
+        <p class="phone">WhatsApp Admin: <strong>+62 823-7251 1525</strong></p>
+      </div>
+    </section>
+    <p class="footer">Status pembayaran belum terverifikasi. Mohon tunggu konfirmasi admin sebelum menganggap transaksi berhasil.</p>
+  </main>
+<script src="sync.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  const EVENT = {
+    name: 'A Gala Mandopop Evening',
+    date: '24 Januari 2027',
+    venue: 'Nusantara International Convention Exhibition, Jakarta'
+  };
+  const ORDER_KEY = 'sp_order_id';
+  if (!window.ArtatixSync || !window.ArtatixSync.isPaymentVerified || !window.ArtatixSync.isPaymentVerified()) {
+    location.replace('qris.html');
+    return;
+  }
+  const escapeHtml = value => String(value).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const money = value => (window.ArtatixSync && typeof window.ArtatixSync.money === 'function')
+    ? window.ArtatixSync.money(value)
+    : 'Rp' + Number(value || 0).toLocaleString('id-ID');
+
+  function readCart() {
+    for (const store of [localStorage, sessionStorage]) {
+      for (const key of ['loket-customer', 'data_pemesan']) {
+        try {
+          const parsed = JSON.parse(store.getItem(key) || 'null');
+          if (parsed && parsed.cart && Array.isArray(parsed.cart.items) && parsed.cart.items.length) return parsed;
+        } catch {}
+      }
+    }
+    return {};
+  }
+
+  let customer = {};
+  let order = null;
+  try {
+    const S = window.ArtatixSync;
+    if (S) {
+      customer = S.readCustomer ? (S.readCustomer() || {}) : {};
+      order = S.readOrder ? S.readOrder() : null;
+    }
+  } catch {}
+  if (!order) {
+    const local = readCart();
+    if (!customer.cart) customer = local;
+    const c = customer.cart;
+    if (c && Array.isArray(c.items) && c.items.length) {
+      const items = c.items.map(i => ({
+        name: i.name || i.jenis,
+        qty: Number(i.qty) || 0,
+        price: Number(i.price !== undefined ? i.price : i.harga) || 0
+      }));
+      order = {
+        items,
+        subtotal: Number(c.totalPrice !== undefined ? c.totalPrice : c.subtotal) || items.reduce((s, i) => s + i.qty * i.price, 0)
+      };
+    }
+  }
+
+  let id = '-';
+  try {
+    id = sessionStorage.getItem((window.ArtatixSync && window.ArtatixSync.KEYS && window.ArtatixSync.KEYS.orderId) || ORDER_KEY) || '-';
+  } catch {}
+
+  const rows = order ? order.items.map(i => escapeHtml(i.name) + ' × ' + i.qty + ' — ' + money(i.price * i.qty)).join('<br>') : 'Rincian tiket tidak tersedia';
+  const total = order ? money(order.subtotal) : money(customer.cart && customer.cart.totalPrice);
+
+  document.getElementById('eventName').textContent = EVENT.name;
+  document.getElementById('orderSummary').innerHTML =
+    'Tanggal: ' + EVENT.date +
+    '<br>Lokasi: ' + EVENT.venue +
+    '<br>Nama pemesan: ' + escapeHtml(customer.nama || '-') +
+    '<br>Nomor pesanan: ' + escapeHtml(id) +
+    '<br>' + rows + '<br>Subtotal tiket: ' + total;
+
+  if (id !== '-') {
+    const waButton = document.querySelector('.button');
+    if (waButton) waButton.href += encodeURIComponent('\nNomor pesanan: ' + id);
+  }
+})();
+</script>
+</body>
+</html>
