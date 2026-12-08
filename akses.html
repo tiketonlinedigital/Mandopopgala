@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Gala Mandopop Evening</title>
+    <style>
+        :root {
+            --primary-cyan: #00c3ff;
+            --text-dark: #111111;
+            --text-gray: #555555;
+            --text-light: #888888;
+            --bg-body: #ffffff;
+            --border-color: #eaeaea;
+            --header-height: 60px;
+            --tabs-height: 50px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            line-height: 1.5;
+            /* Padding bawah dikurangi karena bar sudah lebih tipis */
+            padding-bottom: 90px; 
+        }
+
+        /* ================= HEADER ================= */
+        header {
+            background: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            z-index: 100;
+        }
+
+        .logo-text {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span {
+            color: var(--primary-cyan);
+            font-weight: 400;
+            font-size: 20px;
+        }
+
+        .hamburger {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .hamburger svg {
+            display: block;
+            width: 28px;
+            height: 28px;
+            stroke: #111;
+        }
+
+        /* ================= BANNER & HERO INFO ================= */
+        .hero-section {
+            margin-top: var(--header-height);
+            background-color: #ffffff;
+        }
+
+        .banner-wrapper {
+            width: 100%;
+            background-color: #ffffff; 
+            display: flex;
+            justify-content: center;
+        }
+
+        .banner-wrapper img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .hero-content {
+            padding: 24px;
+            background: #ffffff;
+        }
+
+        h1 {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text-dark);
+            letter-spacing: -0.5px;
+        }
+
+        .meta-info {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            font-size: 15px;
+            color: var(--text-gray);
+            font-weight: 400;
+        }
+
+        .meta-info div {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .meta-info svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            stroke: var(--text-gray);
+            margin-top: 2px;
+        }
+
+        /* ================= TABS MENU ================= */
+        .tabs-container {
+            background: #ffffff;
+            position: sticky;
+            top: var(--header-height);
+            z-index: 90;
+            border-bottom: 1px solid var(--border-color);
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none; 
+            padding: 0 24px;
+        }
+        
+        .tabs-container::-webkit-scrollbar { display: none; }
+
+        .tabs {
+            display: flex;
+            gap: 24px;
+            height: var(--tabs-height);
+        }
+
+        .tabs a {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-gray);
+            font-size: 16px;
+            font-weight: 500;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .tabs a.active {
+            color: var(--text-dark);
+            border-bottom: 3px solid var(--primary-cyan);
+        }
+
+        /* ================= SECTION STYLING ================= */
+        .section {
+            background: #ffffff;
+            padding: 24px;
+            scroll-margin-top: calc(var(--header-height) + var(--tabs-height) + 10px); 
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-dark);
+        }
+
+        .section-title::before {
+            content: "";
+            display: block;
+            width: 8px;
+            height: 22px;
+            background: var(--primary-cyan);
+            border-radius: 4px;
+        }
+
+        /* DESKRIPSI */
+        .desc-text {
+            font-size: 15px;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        .desc-text p {
+            margin-bottom: 16px;
+        }
+
+        /* GALERI */
+        .gallery-img {
+            width: 70%;
+            max-width: 300px;
+            border-radius: 8px;
+            display: block;
+        }
+
+        /* LOKASI */
+        .location-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+        
+        .location-address {
+            font-size: 15px;
+            color: var(--text-gray);
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .btn-map {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #ffffff;
+            color: var(--primary-cyan);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 500;
+            text-decoration: none;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+
+        .btn-map svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--primary-cyan);
+        }
+
+        /* SYARAT & KETENTUAN */
+        .tnc-list {
+            padding-left: 20px;
+            font-size: 14px;
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+        .tnc-list li {
+            margin-bottom: 16px;
+        }
+        .tnc-list .lang-id {
+            color: var(--text-light);
+            font-style: italic;
+            margin-top: 4px;
+            display: block;
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            background: #ffffff;
+            padding: 24px;
+            border-top: 1px solid var(--border-color);
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        .footer-contact {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .footer-contact div {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-contact svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--text-gray);
+        }
+
+        .footer-address {
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .footer-address strong {
+            display: block;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .footer-copyright {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-light);
+            padding-bottom: 20px;
+        }
+
+        /* ========================================= */
+        /* FLOATING BOTTOM BAR (DIBUAT LEBIH RAMPING) */
+        /* ========================================= */
+        .floating-bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #ffffff;
+            /* Padding dikurangi agar lebih tipis */
+            padding: 10px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+            z-index: 999;
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+        }
+
+        .bar-left {
+            display: flex;
+            flex-direction: column;
+            gap: 6px; /* Jarak antar elemen dirapatkan */
+            flex: 1;
+            margin-right: 12px;
+        }
+
+        /* Kotak Detail Harga lebih tipis */
+        .detail-harga-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 14px; /* Font dikecilkan */
+            font-weight: 500;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+
+        .detail-harga-box svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--text-dark);
+        }
+
+        .promotor-acara {
+            font-size: 11px; /* Font dikecilkan */
+            color: var(--text-light);
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+            padding-left: 2px;
+        }
+
+        .promotor-acara strong {
+            font-size: 14px; /* Font dikecilkan */
+            color: var(--text-dark);
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .bar-right {
+            flex-shrink: 0;
+        }
+
+        /* Tombol Beli Tiket lebih ramping */
+        .btn-buy {
+            background: var(--primary-cyan);
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 14px; /* Font dikecilkan */
+            padding: 10px 24px; /* Padding dikurangi */
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s, transform 0.1s;
+            white-space: nowrap;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .btn-buy:active { transform: scale(0.97); }
+
+        /* ================= CONTACT US PREMIUM FORM ================= */
+        .contact-wrapper {
+            max-width: 760px;
+            margin: 8px auto 0;
+        }
+        .contact-card {
+            background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 28px 26px 30px;
+            box-shadow: 0 12px 36px rgba(0, 195, 255, 0.06), 0 2px 8px rgba(0, 0, 0, 0.03);
+        }
+        .contact-intro {
+            font-size: 15px;
+            color: var(--text-gray);
+            line-height: 1.65;
+            margin-bottom: 22px;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px 18px;
+        }
+        .contact-field { display: flex; flex-direction: column; }
+        .contact-field.full { grid-column: 1 / -1; }
+        .contact-field label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            letter-spacing: 0.1px;
+        }
+        .contact-field label .req { color: #e23b5a; margin-left: 2px; }
+        .contact-input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .contact-input-wrap .ci-icon {
+            position: absolute;
+            left: 14px;
+            width: 18px;
+            height: 18px;
+            stroke: var(--text-light);
+            fill: none;
+            stroke-width: 2;
+            pointer-events: none;
+            transition: stroke 0.18s ease;
+        }
+        .contact-field input,
+        .contact-field textarea,
+        .contact-field select {
+            width: 100%;
+            font-family: inherit;
+            font-size: 14.5px;
+            color: var(--text-dark);
+            background: #ffffff;
+            border: 1px solid #e6e8ec;
+            border-radius: 12px;
+            padding: 13px 14px 13px 42px;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        .contact-field textarea {
+            min-height: 124px;
+            resize: vertical;
+            padding-top: 13px;
+            padding-left: 42px;
+            line-height: 1.55;
+        }
+        .contact-field input::placeholder,
+        .contact-field textarea::placeholder { color: #b6bcc6; }
+        .contact-field input:focus,
+        .contact-field textarea:focus,
+        .contact-field select:focus {
+            outline: none;
+            border-color: var(--primary-cyan);
+            box-shadow: 0 0 0 4px rgba(0, 195, 255, 0.12);
+        }
+        .contact-field input:focus + .ci-icon,
+        .contact-input-wrap:focus-within .ci-icon { stroke: var(--primary-cyan); }
+        .contact-field input.invalid,
+        .contact-field textarea.invalid,
+        .contact-field select.invalid {
+            border-color: #ef4444;
+            background: #fef7f7;
+            animation: contact-shake 0.32s ease;
+        }
+        @keyframes contact-shake {
+            0%,100% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+        }
+        .contact-field-hint {
+            font-size: 12px;
+            color: #ef4444;
+            margin-top: 6px;
+            min-height: 14px;
+            line-height: 1.3;
+            opacity: 0;
+            transform: translateY(-2px);
+            transition: opacity 0.18s ease, transform 0.18s ease;
+        }
+        .contact-field-hint.show { opacity: 1; transform: translateY(0); }
+        .contact-submit-row {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 22px;
+        }
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-width: 168px;
+            min-height: 48px;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #00c3ff 0%, #0095d6 100%);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.2s ease, filter 0.2s ease;
+            box-shadow: 0 10px 24px rgba(0, 149, 214, 0.25);
+        }
+        .contact-btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.04); box-shadow: 0 14px 30px rgba(0, 149, 214, 0.32); }
+        .contact-btn:active:not(:disabled) { transform: translateY(0); }
+        .contact-btn:disabled { opacity: 0.7; cursor: not-allowed; box-shadow: none; }
+        .contact-btn .cb-spinner {
+            width: 16px; height: 16px;
+            border: 2px solid rgba(255,255,255,0.35);
+            border-top-color: #ffffff;
+            border-radius: 50%;
+            animation: cb-spin 0.8s linear infinite;
+            display: none;
+        }
+        @keyframes cb-spin { to { transform: rotate(360deg); } }
+        .contact-btn.loading .cb-label { opacity: 0.85; }
+        .contact-btn.loading .cb-spinner { display: inline-block; }
+        .contact-btn.loading .cb-icon { display: none; }
+
+        .contact-notice {
+            display: none;
+            align-items: flex-start;
+            gap: 10px;
+            margin-top: 18px;
+            padding: 13px 14px;
+            border-radius: 12px;
+            font-size: 13.5px;
+            line-height: 1.55;
+            border: 1px solid transparent;
+        }
+        .contact-notice.show { display: flex; animation: cn-in 0.32s ease; }
+        @keyframes cn-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        .contact-notice.success { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+        .contact-notice.error { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+        .contact-notice .cn-icon {
+            flex: 0 0 20px;
+            width: 20px; height: 20px;
+            margin-top: 1px;
+        }
+        .contact-notice.success .cn-icon { color: #10b981; }
+        .contact-notice.error .cn-icon { color: #ef4444; }
+        .contact-notice .cn-text strong { display: block; font-weight: 700; margin-bottom: 2px; }
+
+        @media (max-width: 600px) {
+            .contact-card { padding: 22px 18px 24px; border-radius: 14px; }
+            .contact-grid { grid-template-columns: 1fr; gap: 14px; }
+            .contact-submit-row { justify-content: stretch; }
+            .contact-btn { width: 100%; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo-text">ADD<span>TIX</span></div>
+        <button class="hamburger" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
+    </header>
+
+    <!-- HERO SECTION (BANNER + INFO) -->
+    <div class="hero-section">
+        <div class="banner-wrapper">
+            <img src="banner.png" alt="A Gala Mandopop Evening Banner">
+        </div>
+        <div class="hero-content">
+            <h1>A Gala Mandopop Evening</h1>
+            <div class="meta-info">
+                <div>
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    <span>24 Januari 2027</span>
+                </div>
+                <div>
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    <span>Nusantara International Convention Exhibition, Jakarta</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TABS MENU -->
+    <div class="tabs-container">
+        <nav class="tabs">
+            <a href="#deskripsi" class="tab-link active">Deskripsi</a>
+            <a href="#galeri" class="tab-link">Galeri</a>
+            <a href="#lokasi" class="tab-link">Lokasi</a>
+            <a href="#syarat" class="tab-link">Syarat & Ketentuan</a>
+            <a href="#kontak" class="tab-link">Kontak</a>
+        </nav>
+    </div>
+
+    <!-- SECTION DESKRIPSI -->
+    <div class="section" id="deskripsi">
+        <div class="section-title">Deskripsi</div>
+        <div class="desc-text">
+            <p>Three iconic voices. One unforgettable stage ✨🎶</p>
+            <p>Get ready for "A Gala Mandopop Evening", a special night celebrating timeless melodies and heartfelt performances featuring Hai Lai A Mu (海来阿木), Nicholas Teo (张栋梁) and Desy Huang (黄家美) live in Jakarta! 🎤💫</p>
+            <p>Experience an evening of pure musical elegance as three remarkable Mandopop stars come together for one extraordinary concert.</p>
+            <p>📅 Sunday, 24 January 2027<br>
+            📍 NICE PIK 2<br>
+            🕰 7PM WIB</p>
+        </div>
+    </div>
+
+    <!-- SECTION GALERI -->
+    <div class="section" id="galeri">
+        <div class="section-title">Galeri (1 gambar)</div>
+        <img src="galeri.png" alt="Galeri A Gala Mandopop Evening" class="gallery-img">
+    </div>
+
+    <!-- SECTION LOKASI -->
+    <div class="section" id="lokasi">
+        <div class="section-title">Lokasi</div>
+        <div class="location-title">Nusantara International Convention Exhibition</div>
+        <div class="location-address">
+            NICE PIK2 - Nusantara International Convention Exhibition, Salembaran, Tangerang Regency, Banten, Indonesia
+        </div>
+        <a href="https://maps.google.com/?q=Nusantara+International+Convention+Exhibition" target="_blank" class="btn-map">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            Buka di Peta
+        </a>
+    </div>
+
+    <!-- SECTION SYARAT & KETENTUAN -->
+    <div class="section" id="syarat">
+        <div class="section-title">Syarat & Ketentuan</div>
+        <ol class="tnc-list">
+            <li>
+                Upon successfull payment, you will receive a payment confirmation email. E-tickets will be sent 1 week before the event via email.
+                <span class="lang-id">Setelah pembayaran berhasil, kamu akan menerima email konfirmasi pembayaran. E-tiket akan dikirimkan kepadamu 1 minggu sebelum acara melalui email.</span>
+            </li>
+            <li>
+                Ticket holders must show the original ticket to the event in order to enter the venue. Electronic Ticket (E-Voucher) will be exchanged with a physical ticket (if any) before entering the venue. Ticket holders will be updated accordingly.
+                <span class="lang-id">Penonton wajib menunjukkan tiket asli acara untuk memasuki area acara. Tiket Elektronik (E-Voucher) akan ditukarkan dengan tiket fisik (jika ada) sebelum acara. Pemegang tiket akan diinformasikan lebih lanjut.</span>
+            </li>
+            <li>
+                Entry will be refused if e-tickets have not been purchased from ADDtix or other authorized points of sale.
+                <span class="lang-id">Akses masuk akan ditolak jika tiket tidak dibeli dari Promotor atau tempat penjualan resmi yang ditunjuk oleh pihak Promotor.</span>
+            </li>
+            <li>
+                The resale of e-tickets at the same or any price in excess of the initial purchase price is prohibited.
+                <span class="lang-id">Dilarang memperjual belikan tiket dengan harga yang sama dan atau melebihi harga pembelian resmi. Promotor tidak bertanggung jawab atas tiket yang dibeli melalui pihak ketiga atau reseller tidak resmi.</span>
+            </li>
+            <li>
+                Tickets can not be returned or exchanged under any circumstances unless specifically stated by the promoter. The event's postponement or cancellation is subject to the event's terms and conditions A Gala Mandopop Evening
+                <span class="lang-id">Tidak ada pengembalian atau penukaran tiket yang akan dilakukan dalam keadaan apapun kecuali ditentukan oleh penyelenggara acara. Penundaan atau pembatalan acara tunduk pada syarat dan ketentuan acara tersebut A Gala Mandopop Evening.</span>
+            </li>
+            <li>
+                It is a must to make your ticket purchase using a valid identity card. Please make your ticket purchase using the valid and correct data (ID Card/KTP/SIM/Passport) Your ticket cannot be altered and/or modified after purchase is made.
+                <span class="lang-id">Pembelian tiket diwajibkan untuk menggunakan nama sesuai kartu identitas yang valid. Pastikan Anda melakukan pembelian tiket dengan menggunakan data yang valid dan benar (ID Card/KTP/SIM/Passport). Tiket Anda tidak dapat diubah dan/atau dimodifikasi setelah pembelian sudah dilakukan.</span>
+            </li>
+            <li>
+                There is a ticket limit of 8 per transaction.
+                <span class="lang-id">Setiap transaksi berlaku maksimal 8 tiket.</span>
+            </li>
+            <li>
+                Purchased tickets cannot be canceled and/or transferred to another party for any reason.
+                <span class="lang-id">Tiket yang sudah dibeli tidak dapat dibatalkan dan/atau dipindahtangankan dengan alasan apapun.</span>
+            </li>
+            <li>
+                Children under 4 years old are prohibited from entering the concert area. ​Children over the age of 4 must have a ticket and must be accompanied by a parent/guardian with a ticket in the same category. The Festival category is not recommended for children.
+                <span class="lang-id">Bayi atau anak-anak dibawah 4 tahun dilarang memasuki area konser. Anak usia di atas 4 tahun wajib memiliki tiket dan harus didampingi orang tua/wali dengan tiket di kategori yang sama. Kategori Festival tidak disarankan untuk anak-anak.</span>
+            </li>
+            <li>
+                By purchasing tickets to A Gala Mandopop Evening, you have agreed to the applicable Terms and Conditions.
+                <span class="lang-id">Dengan membeli tiket untuk A Gala Mandopop Evening Anda telah menyetujui semua Syarat dan Ketentuan yang berlaku.</span>
+            </li>
+            <li>
+                Any complaints regarding the event will be directed to and dealt with by the Promoter.
+                <span class="lang-id">Apabila ada kritik dan keluhan mengenai acara dapat langsung disampaikan ke pihak Promotor.</span>
+            </li>
+        </ol>
+    </div>
+
+    <!-- SECTION KONTAK / CONTACT US -->
+    <div class="section" id="kontak">
+        <div class="section-title">Kontak Kami</div>
+        <div class="contact-wrapper">
+            <div class="contact-card">
+                <p class="contact-intro">
+                    Punya pertanyaan seputar acara <strong>A Gala Mandopop Evening</strong>, pembelian tiket, atau hal lainnya?
+                    Sampaikan melalui formulir di bawah ini &mdash; tim kami akan menghubungi Anda melalui email.
+                </p>
+                <form id="contactForm" novalidate autocomplete="on">
+                    <div class="contact-grid">
+                        <div class="contact-field full">
+                            <label for="cName">Nama Lengkap <span class="req">*</span></label>
+                            <div class="contact-input-wrap">
+                                <svg class="ci-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                <input id="cName" name="cName" type="text" autocomplete="name" placeholder="Masukkan nama lengkap Anda" maxlength="120">
+                            </div>
+                            <span class="contact-field-hint" id="cName-hint"></span>
+                        </div>
+                        <div class="contact-field">
+                            <label for="cEmail">Alamat Email <span class="req">*</span></label>
+                            <div class="contact-input-wrap">
+                                <svg class="ci-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                                <input id="cEmail" name="cEmail" type="email" autocomplete="email" placeholder="contoh@email.com" maxlength="160">
+                            </div>
+                            <span class="contact-field-hint" id="cEmail-hint"></span>
+                        </div>
+                        <div class="contact-field">
+                            <label for="cPhone">Nomor WhatsApp <span class="req">*</span></label>
+                            <div class="contact-input-wrap">
+                                <svg class="ci-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7 12.8 12.8 0 0 0 .7 2.9 2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5 12.8 12.8 0 0 0 2.9.7 2 2 0 0 1 1.7 2z"/></svg>
+                                <input id="cPhone" name="cPhone" type="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" inputmode="tel" maxlength="20">
+                            </div>
+                            <span class="contact-field-hint" id="cPhone-hint"></span>
+                        </div>
+                        <div class="contact-field full">
+                            <label for="cSubject">Subjek Pesan <span class="req">*</span></label>
+                            <div class="contact-input-wrap">
+                                <svg class="ci-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 8h16M8 4v16"/></svg>
+                                <input id="cSubject" name="cSubject" type="text" placeholder="Perihal pesan Anda" maxlength="200">
+                            </div>
+                            <span class="contact-field-hint" id="cSubject-hint"></span>
+                        </div>
+                        <div class="contact-field full">
+                            <label for="cMessage">Isi Pesan <span class="req">*</span></label>
+                            <div class="contact-input-wrap">
+                                <svg class="ci-icon" viewBox="0 0 24 24" aria-hidden="true" style="top:14px"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                                <textarea id="cMessage" name="cMessage" placeholder="Tuliskan pertanyaan atau pesan Anda di sini..." maxlength="2500"></textarea>
+                            </div>
+                            <span class="contact-field-hint" id="cMessage-hint"></span>
+                        </div>
+                    </div>
+                    <div class="contact-submit-row">
+                        <button type="submit" id="contactSubmit" class="contact-btn">
+                            <svg class="cb-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                            <span class="cb-spinner" aria-hidden="true"></span>
+                            <span class="cb-label">Kirim Pesan</span>
+                        </button>
+                    </div>
+                    <div class="contact-notice" id="contactNotice" role="status" aria-live="polite">
+                        <svg class="cn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+                        <div class="cn-text"><strong id="contactNoticeTitle"></strong><span id="contactNoticeBody"></span></div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER (KONTAK & ALAMAT) -->
+    <footer>
+        <div class="footer-contact">
+            <div>
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                <span>+62821-2599-9908</span>
+            </div>
+            <div>
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <span>info@addtix.id</span>
+            </div>
+        </div>
+        <div class="footer-address">
+            <strong>Alamat</strong>
+            Epiwalk Office Suite Level 5 Unit 529A, Jl. H. R. Rasuna Said, Jakarta 12940
+        </div>
+        <div class="footer-copyright">
+            ©️ 2026. PT Reservasi Multi Teknologi
+        </div>
+    </footer>
+
+    <!-- FLOATING BOTTOM BAR (VERSI RAMPING) -->
+    <div class="floating-bottom-bar">
+        <div class="bar-left">
+            <div class="detail-harga-box">
+                Detail Harga
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+            <div class="promotor-acara">
+                Promotor Acara
+                <strong>Color Asia Live</strong>
+            </div>
+        </div>
+        <div class="bar-right">
+            <a href="tiket.html" id="btn-buy-ticket" class="btn-buy">Beli Tiket</a>
+        </div>
+    </div>
+
+    <!-- SCRIPT LOGIKA -->
+    <script>
+        // 1. Logika Klik Tab & Smooth Scroll
+        const tabLinks = document.querySelectorAll('.tab-link');
+
+        tabLinks.forEach(tab => {
+            tab.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                tabLinks.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+
+                if (targetElement) {
+                    const headerHeight = document.querySelector('header').offsetHeight;
+                    const tabsHeight = document.querySelector('.tabs-container').offsetHeight;
+                    const offset = headerHeight + tabsHeight + 10;
+                    
+                    const elementPosition = targetElement.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - offset;
+  
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // 2. Logika Redirect Tombol Beli Tiket
+        document.getElementById('btn-buy-ticket').addEventListener('click', function(e) {
+            e.preventDefault(); 
+            document.body.style.opacity = '0'; 
+            setTimeout(function() {
+                window.location.href = 'tiket.html';
+            }, 400);
+        });
+    </script>
+
+    <!-- Contact Us form — submits via WhatsApp deep link (no email integration) -->
+    <script>
+    (function () {
+        'use strict';
+
+        const WHATSAPP_ADMIN = '6282125999908';
+        const EVENT_NAME = 'A Gala Mandopop Evening';
+
+        const form        = document.getElementById('contactForm');
+        const btn         = document.getElementById('contactSubmit');
+        const notice      = document.getElementById('contactNotice');
+        const noticeTitle = document.getElementById('contactNoticeTitle');
+        const noticeBody  = document.getElementById('contactNoticeBody');
+        const noticeIcon  = notice.querySelector('.cn-icon');
+
+        if (!form || !btn) return;
+
+        const fields = {
+            cName:    { el: document.getElementById('cName'),    hint: document.getElementById('cName-hint') },
+            cEmail:   { el: document.getElementById('cEmail'),   hint: document.getElementById('cEmail-hint') },
+            cPhone:   { el: document.getElementById('cPhone'),   hint: document.getElementById('cPhone-hint') },
+            cSubject: { el: document.getElementById('cSubject'), hint: document.getElementById('cSubject-hint') },
+            cMessage: { el: document.getElementById('cMessage'), hint: document.getElementById('cMessage-hint') }
+        };
+
+        const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        const phoneRe = /^(\+62|62|0)8\d{7,12}$/;
+
+        function setError(key, msg) {
+            const f = fields[key]; if (!f || !f.el) return;
+            if (msg) {
+                f.el.classList.add('invalid');
+                f.hint.textContent = msg;
+                f.hint.classList.add('show');
+            } else {
+                f.el.classList.remove('invalid');
+                f.hint.textContent = '';
+                f.hint.classList.remove('show');
+            }
+        }
+
+        function showNotice(type, title, body) {
+            notice.classList.remove('success', 'error');
+            notice.classList.add(type, 'show');
+            noticeTitle.textContent = title;
+            noticeBody.textContent = body;
+            if (type === 'success') {
+                noticeIcon.innerHTML = '<polyline points="20 6 9 17 4 12"></polyline>';
+            } else {
+                noticeIcon.innerHTML = '<circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line>';
+            }
+        }
+        function hideNotice() { notice.classList.remove('show'); }
+
+        function validate() {
+            let ok = true;
+            const name    = fields.cName.el.value.trim();
+            const email   = fields.cEmail.el.value.trim();
+            const phone   = fields.cPhone.el.value.trim().replace(/[\s-]/g, '');
+            const subject = fields.cSubject.el.value.trim();
+            const message = fields.cMessage.el.value.trim();
+
+            if (!name)            { setError('cName', 'Nama lengkap wajib diisi.'); ok = false; }
+            else if (name.length < 2) { setError('cName', 'Nama lengkap minimal 2 karakter.'); ok = false; }
+            else setError('cName', '');
+
+            if (!email)           { setError('cEmail', 'Alamat email wajib diisi.'); ok = false; }
+            else if (!emailRe.test(email)) { setError('cEmail', 'Format email tidak valid (contoh: nama@email.com).'); ok = false; }
+            else setError('cEmail', '');
+
+            if (!phone)           { setError('cPhone', 'Nomor WhatsApp wajib diisi.'); ok = false; }
+            else if (!phoneRe.test(phone)) { setError('cPhone', 'Format WhatsApp tidak valid (contoh: 0812xxxx atau +62812xxxx).'); ok = false; }
+            else setError('cPhone', '');
+
+            if (!subject)         { setError('cSubject', 'Subjek pesan wajib diisi.'); ok = false; }
+            else if (subject.length < 3) { setError('cSubject', 'Subjek terlalu pendek.'); ok = false; }
+            else setError('cSubject', '');
+
+            if (!message)         { setError('cMessage', 'Isi pesan wajib diisi.'); ok = false; }
+            else if (message.length < 10) { setError('cMessage', 'Pesan minimal 10 karakter.'); ok = false; }
+            else setError('cMessage', '');
+
+            return ok ? { name, email, phone, subject, message } : null;
+        }
+
+        Object.keys(fields).forEach(k => {
+            const el = fields[k].el;
+            if (!el) return;
+            el.addEventListener('input', () => {
+                if (el.classList.contains('invalid')) setError(k, '');
+            });
+        });
+
+        let submitting = false;
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (submitting) return;
+            hideNotice();
+
+            const data = validate();
+            if (!data) {
+                const firstInvalid = form.querySelector('.invalid');
+                if (firstInvalid) firstInvalid.focus();
+                return;
+            }
+
+            submitting = true;
+            btn.disabled = true;
+            btn.classList.add('loading');
+            btn.querySelector('.cb-label').textContent = 'Mengirim...';
+
+            const lines = [
+                '*' + EVENT_NAME + ' — Kontak*',
+                'Nama: ' + data.name,
+                'Email: ' + data.email,
+                'WhatsApp: ' + data.phone,
+                'Subjek: ' + data.subject,
+                '',
+                data.message
+            ];
+            const waUrl = 'https://wa.me/' + WHATSAPP_ADMIN + '?text=' + encodeURIComponent(lines.join('\n'));
+
+            setTimeout(function () {
+                window.open(waUrl, '_blank', 'noopener');
+                showNotice('success', 'Pesan diteruskan ke WhatsApp!', 'Terima kasih, ' + data.name + '. Pesan Anda telah disiapkan di WhatsApp admin. Silakan tekan kirim pada aplikasi WhatsApp untuk mengirimkannya.');
+                form.reset();
+                submitting = false;
+                btn.disabled = false;
+                btn.classList.remove('loading');
+                btn.querySelector('.cb-label').textContent = 'Kirim Pesan';
+            }, 400);
+        });
+    })();
+    </script>
+</body>
+</html>
