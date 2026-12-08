@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Form pemesanan tiket A Gala Mandopop Evening. 24 Januari 2027 di Nusantara International Convention Exhibition, Jakarta.">
+<meta property="og:title" content="Form Pemesanan – A Gala Mandopop Evening">
+<meta property="og:description" content="Form pemesanan tiket A Gala Mandopop Evening. 24 Januari 2027 di Nusantara International Convention Exhibition, Jakarta.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="banner.png">
+<meta property="og:site_name" content="LOKET13">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/webp" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preload" as="image" href="banner.png" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+<title>Form Pemesanan – A Gala Mandopop Evening</title>
+<style>
+:root{
+  color-scheme:light;
+  --navy:#17345f;
+  --blue:#0754d5;
+  --blue-hover:#2143d8;
+  --blue-soft:#3561FF;
+  --ink:#1F2937;
+  --muted:#6B7280;
+  --line:#E5E7EB;
+  --card:#F4F6FA;
+  --page:#fff;
+  --danger:#EF4444;
+  --danger-soft:#FEF2F2;
+  --font:'Poppins',sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;font-family:var(--font);-webkit-tap-highlight-color:transparent}
+body{background:var(--card);color:var(--ink);padding-bottom:90px;transition:opacity .28s ease;animation:pageIn .3s ease}
+@keyframes pageIn{from{opacity:0}}
+body.fade-out{opacity:0}
+.container{width:100%;max-width:1360px;margin:0 auto;background:var(--page);min-height:100vh;box-shadow:0 0 40px rgba(0,0,0,.05)}
+.app-header{position:sticky;top:0;z-index:1000;background:var(--page);box-shadow:0 2px 10px rgba(0,0,0,.03)}
+.site-header{height:82px;padding:0 max(24px,calc((100% - 1360px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:16px}
+.brand{display:inline-flex;align-items:center;text-decoration:none}
+.brand img{height:clamp(30px,4vw,44px);width:auto}
+.language{display:inline-flex;align-items:center;border:0;border-radius:28px;background:#f5f6f9;padding:12px 16px;color:#20232a;font-family:var(--font);font-size:14px;font-weight:700;white-space:nowrap}
+.steps{padding:18px 7% 26px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:center;font-size:14px;color:#a9b2c1;border-bottom:1px solid var(--line)}
+.steps .active{color:var(--ink);font-weight:600}
+.bar{height:6px;border-radius:9px;background:#cbd2dc;margin-top:12px}
+.active .bar{background:var(--blue)}
+.banner-wrap{width:100%;background:#f3f4f6;overflow:hidden}
+.banner-img{width:100%;aspect-ratio:21/6;height:auto;object-fit:cover;display:block}
+.content{padding:28px max(24px,calc((100% - 1360px)/2)) 32px}
+.page-title{font-size:clamp(20px,2vw,28px);font-weight:800;margin-bottom:4px;color:#111827}
+.page-subtitle{font-size:13px;color:var(--muted);margin-bottom:24px}
+.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+.col-left,.col-right{display:flex;flex-direction:column;gap:20px;min-width:0}
+.col-left .card{position:sticky;top:16px}
+.card{background:var(--page);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 4px 15px rgba(0,0,0,.03)}
+.card-title{font-size:16px;font-weight:800;margin-bottom:16px;color:var(--ink);display:flex;align-items:center;gap:10px}
+.card-title::before{content:'';width:4px;height:18px;background:var(--blue-soft);border-radius:2px;display:block}
+.title-note{font-size:11px;font-weight:600;color:#9CA3AF}
+.event-hero{text-align:center;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.event-hero h2{font-size:20px;font-weight:800;color:var(--ink);margin-bottom:4px}
+.event-hero p{color:var(--muted);font-size:13px;margin-bottom:12px}
+.event-info{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;color:#4B5563;font-size:12px;font-weight:600;background:var(--card);padding:10px 14px;border-radius:10px}
+.event-info div{display:flex;align-items:center;gap:6px}
+.event-info svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.summary-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px;color:#4B5563;gap:12px}
+.summary-row strong{color:var(--ink);font-weight:600;text-align:right}
+.summary-row.sub{font-size:13px}
+.summary-row.total{font-size:18px;font-weight:800;color:var(--ink);border-bottom:none;margin-top:8px;padding-top:12px;border-top:2px solid var(--line)}
+.summary-row.total span{color:var(--blue-soft)}
+.summary-empty{justify-content:center}
+.summary-empty span{color:var(--danger);font-size:13px}
+.tax-note{font-size:12px;color:#737b89;margin-top:8px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.form-grid .form-group.full{grid-column:1/-1}
+.form-group{margin-bottom:16px}
+.form-group:last-child{margin-bottom:0}
+.form-group label{display:block;font-weight:600;font-size:13px;margin-bottom:8px;color:var(--ink)}
+.input-icon-wrap{position:relative;display:flex;align-items:center}
+.input-icon{position:absolute;left:16px;width:15px;height:15px;fill:none;stroke:#9CA3AF;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+input,select,textarea{width:100%;padding:12px 16px 12px 40px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:15px;font-family:var(--font);transition:all .2s ease;color:var(--ink)}
+textarea{resize:vertical;min-height:80px;padding-left:16px}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%239CA3AF' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue-soft);background:var(--page);box-shadow:0 0 0 3px rgba(53,97,255,.1)}
+input.error,select.error,textarea.error{border-color:var(--danger);background:var(--danger-soft);animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.check{display:flex;gap:12px;margin-top:12px;align-items:flex-start;background:var(--card);padding:12px;border-radius:10px;border:1px solid var(--line)}
+.check input{width:20px;height:20px;min-width:20px;accent-color:var(--blue-soft);cursor:pointer;margin-top:2px;box-shadow:none;padding:0}
+.check label{font-size:12px;color:#4B5563;cursor:pointer;line-height:1.5}
+.holder-intro{margin-bottom:16px}
+.holder-section-title{font-size:20px;font-weight:800;margin-bottom:4px;color:#111827}
+.holder-section-sub{font-size:13px;color:var(--muted);margin-bottom:16px}
+.holder-card{background:var(--page);border:1px solid var(--line);border-radius:16px;padding:20px 20px 20px 24px;box-shadow:0 4px 15px rgba(0,0,0,.03);position:relative;overflow:hidden;animation:slideUp .35s ease}
+.holder-card::before{content:'';position:absolute;top:0;left:0;width:5px;height:100%;background:linear-gradient(180deg,var(--blue-soft),var(--blue-hover))}
+.holder-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px dashed var(--line)}
+.holder-badge{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--blue-soft),var(--blue-hover));color:#fff;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(53,97,255,.35);flex-shrink:0}
+.holder-info{flex:1}
+.holder-title{font-size:15px;font-weight:700;color:var(--ink);line-height:1.3}
+.holder-sub{font-size:11px;color:#9CA3AF;font-weight:500;margin-top:2px}
+.same-check{display:flex;align-items:center;gap:8px;margin-bottom:14px;padding:10px 12px;background:#F0F5FF;border-radius:10px;border:1px dashed var(--blue-soft);cursor:pointer;font-size:12px;font-weight:600;color:var(--blue-soft);transition:all .2s}
+.same-check:hover{background:#E3EDFF}
+.same-check input{width:16px;height:16px;min-width:16px;accent-color:var(--blue-soft);cursor:pointer;box-shadow:none;padding:0;margin:0}
+.holder-card input:read-only{opacity:.55;cursor:not-allowed;background:var(--card)}
+@keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.sticky{position:fixed;left:0;right:0;bottom:0;padding:12px max(24px,calc((100% - 1360px)/2)) max(12px,env(safe-area-inset-bottom));background:rgba(255,255,255,.98);border-top:1px solid var(--line);box-shadow:0 -4px 20px rgba(0,0,0,.05);z-index:998}
+.flying-box{background:var(--page);padding:6px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.06);max-width:520px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid var(--line)}
+.btn-lanjut{width:100%;border:none;background:var(--blue-soft);color:#fff;font-size:14px;font-weight:700;padding:14px 28px;border-radius:10px;cursor:pointer;box-shadow:0 4px 15px rgba(53,97,255,.3);transition:all .25s;white-space:nowrap;text-decoration:none;display:flex;justify-content:center;align-items:center;gap:8px;touch-action:manipulation}
+.btn-lanjut svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.btn-lanjut:hover:not(:disabled){background:var(--blue-hover);transform:translateY(-1px)}
+.btn-lanjut:active:not(:disabled){transform:scale(.98)}
+.btn-lanjut:disabled{opacity:.7;cursor:not-allowed;transform:none;box-shadow:none;background:#9CA3AF}
+.btn-spinner{width:18px;height:18px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin 1s linear infinite;flex-shrink:0}
+.site-footer{text-align:center;padding:36px 20px 8px;margin-top:20px;border-top:1px solid var(--line)}
+.footer-brand{display:flex;justify-content:center;margin-bottom:14px}
+.footer-logo{height:30px;width:auto;display:block}
+.footer-contact{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 24px}
+.footer-contact-item{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--ink);text-align:left}
+a.footer-contact-item{opacity:.75;text-decoration:none;transition:opacity .2s}
+a.footer-contact-item:hover{opacity:1}
+.footer-contact-item svg{width:16px;height:16px;flex-shrink:0}
+.footer-sep{height:1px;background:var(--line);margin:18px 0 14px}
+.footer-copy{font-size:11.5px;font-weight:500;opacity:.45}
+.loading-overlay{visibility:hidden;opacity:0;position:fixed;inset:0;background:rgba(255,255,255,.97);z-index:99999;display:flex;justify-content:center;align-items:center;flex-direction:column;transition:opacity .3s}
+.loading-overlay.active{visibility:visible;opacity:1}
+.spinner-box{width:70px;height:70px;display:flex;justify-content:center;align-items:center;border-radius:50%;background:var(--page);box-shadow:0 10px 30px rgba(0,0,0,.1);margin-bottom:20px}
+.spinner{width:35px;height:35px;border:4px solid rgba(53,97,255,.1);border-top-color:var(--blue-soft);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{font-size:16px;font-weight:700;color:var(--ink)}
+.loading-sub{font-size:13px;color:var(--muted);margin-top:8px}
+.toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%) translateY(10px);background:#121318;color:#fff;padding:12px 20px;border-radius:10px;font-size:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:1100;max-width:90%;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25);line-height:1.45}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #3160F4;outline-offset:3px}
+@media(max-width:1023px){
+  .layout{grid-template-columns:1fr}
+  .col-left .card{position:static}
+  .form-grid{grid-template-columns:1fr}
+  .banner-img{aspect-ratio:16/5}
+}
+@media(max-width:600px){
+  .site-header{height:72px;padding:0 17px}.brand img{height:34px}.language{padding:10px 13px}
+  .steps{grid-template-columns:repeat(4,minmax(0,1fr));padding:14px 4% 20px;gap:6px;font-size:11px}.bar{margin-top:9px;height:5px}
+  .content{padding:22px 16px 26px}
+  .footer-contact{flex-direction:column;gap:8px}
+  .sticky{padding:10px 14px max(10px,env(safe-area-inset-bottom))}
+  .btn-lanjut{font-size:13px;padding:13px 18px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<noscript><div style="background:#FEF2F2;color:#B91C1C;padding:12px 20px;text-align:center;font-size:13px;font-weight:600">Aktifkan JavaScript untuk melanjutkan pemesanan tiket.</div></noscript>
+<div class="container">
+  <header class="app-header">
+    <div class="site-header">
+      <a class="brand" href="index.html" id="backHome" aria-label="LOKET13 - kembali ke halaman utama"><img src="logo.png" alt="LOKET13" decoding="async"></a>
+      <span class="language" aria-label="Bahasa Indonesia">🇮🇩 ID</span>
+    </div>
+    <nav class="steps" aria-label="Tahapan pemesanan">
+      <div class="active">Akses<div class="bar"></div></div>
+      <div class="active" aria-current="step">Pesanan<div class="bar"></div></div>
+      <div>Informasi<br>Pembayaran<div class="bar"></div></div>
+      <div>Selesai<div class="bar"></div></div>
+    </nav>
+  </header>
+  <div class="banner-wrap"><img class="banner-img" src="banner.png" alt="A Gala Mandopop Evening" fetchpriority="high" decoding="async"></div>
+  <div class="content">
+    <div class="page-title">Form Pemesanan Tiket</div>
+    <div class="page-subtitle">Lengkapi data berikut sebelum melanjutkan ke pembayaran.</div>
+    <div class="layout">
+      <div class="col-left">
+        <div class="card">
+          <div class="event-hero">
+            <h2>A Gala Mandopop Evening</h2>
+            <p>A Gala Mandopop Evening</p>
+            <div class="event-info">
+              <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> 24 Januari 2027</div>
+              <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.3-7-11a7 7 0 0 1 14 0c0 5.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg> Nusantara International Convention Exhibition, Jakarta</div>
+            </div>
+          </div>
+          <div class="card-title">Ringkasan Pesanan</div>
+          <div class="summary-row"><span>Jenis Tiket</span><strong id="jenisTiket">-</strong></div>
+          <div id="detailTiket"></div>
+          <div class="summary-row"><span>Jumlah Tiket</span><strong id="jumlahTiketView">0 Tiket</strong></div>
+          <div class="summary-row total"><span>Subtotal Tiket</span><span id="totalBayar" aria-live="polite">Rp0</span></div>
+          <p class="tax-note">Harga belum termasuk pajak pemerintah, biaya administrasi, dan biaya platform 20% sesuai informasi pada halaman tiket. Nilai biaya tambahan belum dapat dihitung dari data yang tersedia.</p>
+        </div>
+      </div>
+      <div class="col-right">
+        <div class="card">
+          <div class="card-title">Data Pemesan <span class="title-note">(Pemegang Tiket #1)</span></div>
+          <div class="form-grid">
+            <div class="form-group full"><label for="nama">Nama Lengkap (sesuai identitas)</label><div class="input-icon-wrap"><svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><input id="nama" type="text" placeholder="Masukkan nama lengkap" autocomplete="name"></div></div>
+            <div class="form-group"><label for="identitas">Jenis Identitas</label><div class="input-icon-wrap"><svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="7.5" cy="11" r="2"/><path d="M5 16.5c.6-1.4 1.5-2 2.5-2s1.9.6 2.5 2M14 10h4M14 14h4"/></svg><select id="identitas"><option value="">Pilih Jenis Identitas</option><option>KTP</option><option>SIM</option><option>Paspor</option><option>Kartu Pelajar</option></select></div></div>
+            <div class="form-group"><label for="nomorId">Nomor Identitas</label><div class="input-icon-wrap"><svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg><input id="nomorId" type="text" inputmode="numeric" placeholder="Masukkan nomor identitas" autocomplete="off"></div></div>
+            <div class="form-group"><label for="email">E-mail Aktif</label><div class="input-icon-wrap"><svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><input id="email" type="email" placeholder="contoh@email.com" autocomplete="email"></div></div>
+            <div class="form-group"><label for="wa">No. WhatsApp Aktif</label><div class="input-icon-wrap"><svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7 12.8 12.8 0 0 0 .7 2.9 2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5 12.8 12.8 0 0 0 2.9.7 2 2 0 0 1 1.7 2z"/></svg><input id="wa" type="tel" placeholder="08xxxxxxxxxx" autocomplete="tel"></div></div>
+            <div class="form-group full"><label for="alamat">Alamat / Tempat Tinggal</label><div class="input-icon-wrap"><textarea id="alamat" placeholder="Masukkan alamat lengkap" autocomplete="street-address"></textarea></div></div>
+          </div>
+        </div>
+        <div id="holderContainer"></div>
+        <div class="card">
+          <div class="card-title">Persetujuan</div>
+          <div class="check"><input type="checkbox" id="setuju1"><label for="setuju1">Data yang saya isi adalah benar dan dapat dipertanggungjawabkan.</label></div>
+          <div class="check"><input type="checkbox" id="setuju2"><label for="setuju2">Saya menyetujui syarat &amp; ketentuan acara (termasuk penerusan data pribadi kepada penyelenggara) serta kebijakan privasi.</label></div>
+        </div>
+      </div>
+    </div>
+    <footer class="site-footer">
+      <div class="footer-brand"><img src="logo.png" alt="LOKET13" class="footer-logo" loading="lazy" decoding="async"></div>
+      <div class="footer-contact">
+        <a class="footer-contact-item" href="https://wa.me/6283849394585" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>+62 838-4939-4585</a>
+        <a class="footer-contact-item" href="mailto:cs@loket13.com"><svg viewBox="0 0 24 24" fill="none" stroke="#0C2C91" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>cs@loket13.com</a>
+      </div>
+      <div class="footer-sep" role="separator"></div>
+      <p class="footer-copy">&copy; 2026 LOKET (PT Global Loket Sejahtera)</p>
+    </footer>
+  </div>
+</div>
+<div class="sticky">
+  <div class="flying-box">
+    <button type="button" class="btn-lanjut" id="lanjut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg> LANJUT KE PEMBAYARAN</button>
+  </div>
+</div>
+<div id="loading" class="loading-overlay">
+  <div class="spinner-box"><div class="spinner"></div></div>
+  <div class="loading-text">Memproses Pesanan...</div>
+  <div class="loading-sub">Mohon tunggu sebentar</div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="sync.js"></script>
+<script>
+(function(){
+'use strict';
+
+const STORAGE_DRAFT = 'draft_';
+const STORAGE_HOLDERS = 'draft_holders';
+const STORAGE_PEMESAN = 'data_pemesan';
+const STORAGE_CUSTOMER = 'loket-customer';
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const phoneRe = /^(\+62|62|0)8\d{7,12}$/;
+
+const $ = id => document.getElementById(id);
+const toastEl = $('toast');
+const loadingEl = $('loading');
+const lanjutBtn = $('lanjut');
+const holderContainer = $('holderContainer');
+const namaEl = $('nama');
+const identitasEl = $('identitas');
+const nomorIdEl = $('nomorId');
+const emailEl = $('email');
+const waEl = $('wa');
+const alamatEl = $('alamat');
+const setuju1El = $('setuju1');
+const setuju2El = $('setuju2');
+const detailTiketEl = $('detailTiket');
+
+const IC = {
+  user: '<svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+  mail: '<svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>',
+  phone: '<svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7 12.8 12.8 0 0 0 .7 2.9 2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5 12.8 12.8 0 0 0 2.9.7 2 2 0 0 1 1.7 2z"/></svg>'
+};
+const BTN_NORMAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg> LANJUT KE PEMBAYARAN';
+const BTN_PROCESSING = '<div class="btn-spinner" aria-hidden="true"></div> Memproses...';
+
+let items = [];
+let total = 0;
+let jumlahTiket = 0;
+let jenisTiketText = '';
+let navigating = false;
+let submitTimer = null;
+let toastTimer = null;
+
+const SELECTION_KEY = 'loketTicketSelection';
+
+function readSelection() {
+  const params = new URLSearchParams(location.search);
+  const ticketName = params.get('name');
+  if (ticketName) {
+    const qty = Math.max(1, Math.min(8, parseInt(params.get('qty'), 10) || 1));
+    const price = Number(params.get('price')) || 0;
+    if (price > 0) return [{ nama: ticketName, harga: price, qty }];
+  }
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(SELECTION_KEY) || 'null');
+    if (saved && saved.ticketName && saved.unitPrice > 0 && saved.quantity > 0) {
+      return [{ nama: saved.ticketName, harga: saved.unitPrice, qty: saved.quantity }];
+    }
+  } catch {}
+  try {
+    const canonical = window.ArtatixSync && window.ArtatixSync.readOrder();
+    if (canonical && Array.isArray(canonical.items) && canonical.items.length) {
+      return canonical.items.map(it => ({ nama: it.name, harga: it.price, qty: it.qty }));
+    }
+  } catch {}
+  return [];
+}
+
+items = readSelection();
+total = items.reduce((a, b) => a + b.qty * b.harga, 0);
+jumlahTiket = items.reduce((a, b) => a + b.qty, 0);
+
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+}
+
+function fadeTo(url) {
+  if (navigating) return;
+  navigating = true;
+  if (reduced) { location.href = url; return; }
+  document.body.classList.add('fade-out');
+  setTimeout(() => location.href = url, 280);
+}
+
+function renderSummary() {
+  if (items.length) {
+    items.forEach(it => {
+      const sub = it.qty * it.harga;
+      const row = document.createElement('div');
+      row.className = 'summary-row sub';
+      const name = document.createElement('span');
+      name.textContent = `${it.nama} (${it.qty}x)`;
+      const price = document.createElement('strong');
+      price.textContent = 'Rp' + sub.toLocaleString('id-ID');
+      row.append(name, price);
+      detailTiketEl.appendChild(row);
+      jenisTiketText += `${it.nama} (${it.qty}), `;
+    });
+    jenisTiketText = jenisTiketText.slice(0, -2);
+  } else {
+    const row = document.createElement('div');
+    row.className = 'summary-row summary-empty';
+    const message = document.createElement('span');
+    message.textContent = 'Tidak ada tiket dipilih';
+    row.appendChild(message);
+    detailTiketEl.appendChild(row);
+    jenisTiketText = '-';
+  }
+  $('jenisTiket').textContent = jenisTiketText;
+  $('jumlahTiketView').textContent = jumlahTiket + ' Tiket';
+  $('totalBayar').textContent = 'Rp' + total.toLocaleString('id-ID');
+}
+
+function saveDraft() {
+  try {
+    localStorage.setItem(STORAGE_DRAFT + 'nama', namaEl.value);
+    localStorage.setItem(STORAGE_DRAFT + 'identitas', identitasEl.value);
+    localStorage.setItem(STORAGE_DRAFT + 'nomorId', nomorIdEl.value);
+    localStorage.setItem(STORAGE_DRAFT + 'email', emailEl.value);
+    localStorage.setItem(STORAGE_DRAFT + 'wa', waEl.value);
+    localStorage.setItem(STORAGE_DRAFT + 'alamat', alamatEl.value);
+  } catch {}
+}
+
+function restoreDraft() {
+  try {
+    namaEl.value = localStorage.getItem(STORAGE_DRAFT + 'nama') || '';
+    identitasEl.value = localStorage.getItem(STORAGE_DRAFT + 'identitas') || '';
+    nomorIdEl.value = localStorage.getItem(STORAGE_DRAFT + 'nomorId') || '';
+    emailEl.value = localStorage.getItem(STORAGE_DRAFT + 'email') || '';
+    waEl.value = localStorage.getItem(STORAGE_DRAFT + 'wa') || '';
+    alamatEl.value = localStorage.getItem(STORAGE_DRAFT + 'alamat') || '';
+  } catch {}
+}
+
+function toggleRO(card, locked) {
+  ['h-nama', 'h-email', 'h-wa'].forEach(cls => {
+    const el = card.querySelector('.' + cls);
+    if (el) el.readOnly = locked;
+  });
+}
+
+function saveHoldersDraft() {
+  const drafts = [];
+  holderContainer.querySelectorAll('.holder-card').forEach(card => {
+    drafts.push({
+      index: +card.querySelector('.h-nama').dataset.holder,
+      nama: card.querySelector('.h-nama').value,
+      email: card.querySelector('.h-email').value,
+      wa: card.querySelector('.h-wa').value,
+      same: card.querySelector('.same-pemesan').checked
+    });
+  });
+  try { localStorage.setItem(STORAGE_HOLDERS, JSON.stringify(drafts)); } catch {}
+}
+
+function generateHolders(count) {
+  holderContainer.innerHTML = '';
+  if (count <= 1) return;
+  const intro = document.createElement('div');
+  intro.className = 'holder-intro';
+  intro.innerHTML = '<div class="holder-section-title">Data Pemegang Tiket</div><div class="holder-section-sub">Setiap tiket wajib memiliki data pemegang. Tiket #1 mengikuti data pemesan.</div>';
+  holderContainer.appendChild(intro);
+  for (let i = 2; i <= count; i++) {
+    const card = document.createElement('div');
+    card.className = 'holder-card';
+    card.innerHTML = `<div class="holder-head"><div class="holder-badge">${i}</div><div class="holder-info"><div class="holder-title">Data Pemegang Tiket #${i}</div><div class="holder-sub">Tiket ke-${i} dari ${count}</div></div></div>`
+      + `<label class="same-check"><input type="checkbox" class="same-pemesan"> Sama dengan Data Pemesan</label>`
+      + `<div class="form-group"><label for="h-nama-${i}">Nama Lengkap</label><div class="input-icon-wrap">${IC.user}<input id="h-nama-${i}" class="h-nama" data-holder="${i}" type="text" placeholder="Nama lengkap pemegang tiket #${i}"></div></div>`
+      + `<div class="form-group"><label for="h-email-${i}">E-mail Aktif</label><div class="input-icon-wrap">${IC.mail}<input id="h-email-${i}" class="h-email" data-holder="${i}" type="email" placeholder="email@contoh.com"></div></div>`
+      + `<div class="form-group"><label for="h-wa-${i}">No. WhatsApp</label><div class="input-icon-wrap">${IC.phone}<input id="h-wa-${i}" class="h-wa" data-holder="${i}" type="tel" placeholder="08xxxxxxxxxx"></div></div>`;
+    holderContainer.appendChild(card);
+  }
+  let drafts = [];
+  try {
+    drafts = JSON.parse(localStorage.getItem(STORAGE_HOLDERS) || '[]');
+    if (!Array.isArray(drafts)) drafts = [];
+  } catch { drafts = []; }
+  drafts.forEach(d => {
+    const input = holderContainer.querySelector(`.h-nama[data-holder="${d.index}"]`);
+    const card = input && input.closest('.holder-card');
+    if (!card) return;
+    card.querySelector('.h-nama').value = d.nama || '';
+    card.querySelector('.h-email').value = d.email || '';
+    card.querySelector('.h-wa').value = d.wa || '';
+    if (d.same) {
+      card.querySelector('.same-pemesan').checked = true;
+      toggleRO(card, true);
+    }
+  });
+}
+
+function syncSame() {
+  holderContainer.querySelectorAll('.same-pemesan:checked').forEach(cb => {
+    const card = cb.closest('.holder-card');
+    card.querySelector('.h-nama').value = namaEl.value;
+    card.querySelector('.h-email').value = emailEl.value;
+    card.querySelector('.h-wa').value = waEl.value;
+  });
+  saveHoldersDraft();
+}
+
+function markError(el) { el.classList.add('error'); }
+
+function validatePemesan() {
+  const wajib = [namaEl, identitasEl, nomorIdEl, emailEl, waEl, alamatEl];
+  let ok = true;
+  wajib.forEach(f => f.classList.remove('error'));
+  for (const f of wajib) {
+    if (!f.value.trim()) { markError(f); ok = false; }
+  }
+  if (emailEl.value.trim() && !emailRe.test(emailEl.value.trim())) { markError(emailEl); ok = false; }
+  if (waEl.value.trim() && !phoneRe.test(waEl.value.trim().replace(/[\s-]/g, ''))) { markError(waEl); ok = false; }
+  return ok;
+}
+
+function validateHolders() {
+  if (jumlahTiket <= 1) return { ok: true, data: [] };
+  const data = [];
+  let ok = true;
+  holderContainer.querySelectorAll('.holder-card').forEach(card => {
+    const idx = +card.querySelector('.h-nama').dataset.holder;
+    const hn = card.querySelector('.h-nama');
+    const he = card.querySelector('.h-email');
+    const hw = card.querySelector('.h-wa');
+    hn.classList.remove('error');
+    he.classList.remove('error');
+    hw.classList.remove('error');
+    if (!hn.value.trim()) { markError(hn); ok = false; }
+    if (!he.value.trim() || !emailRe.test(he.value.trim())) { markError(he); ok = false; }
+    if (!hw.value.trim() || !phoneRe.test(hw.value.trim().replace(/[\s-]/g, ''))) { markError(hw); ok = false; }
+    data.push({ tiket: idx, nama: hn.value.trim(), email: he.value.trim(), wa: hw.value.trim() });
+  });
+  return { ok, data };
+}
+
+function scrollToError(container) {
+  const fe = container.querySelector('.error');
+  if (fe) fe.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+}
+
+async function submitOrder(hData) {
+  lanjutBtn.disabled = true;
+  lanjutBtn.innerHTML = BTN_PROCESSING;
+  loadingEl.classList.add('active');
+  const payload = {
+    nama: namaEl.value,
+    wa: waEl.value,
+    email: emailEl.value,
+    identitas: identitasEl.value,
+    nomorId: nomorIdEl.value,
+    alamat: alamatEl.value,
+    holders: hData,
+    cart: {
+      items: items.map(it => ({ jenis: it.nama, qty: it.qty, harga: it.harga })),
+      totalQty: jumlahTiket,
+      totalPrice: total
+    }
+  };
+  try {
+    localStorage.setItem(STORAGE_PEMESAN, JSON.stringify(payload));
+    localStorage.setItem(STORAGE_CUSTOMER, JSON.stringify({
+      ...payload,
+      cart: {
+        items: items.map(it => ({ jenis: it.nama, name: it.nama, qty: it.qty, harga: it.harga, price: it.harga })),
+        totalQty: jumlahTiket,
+        totalPrice: total,
+        subtotal: total
+      }
+    }));
+    sessionStorage.setItem(STORAGE_CUSTOMER, JSON.stringify(payload));
+    if (window.ArtatixSync && window.ArtatixSync.saveOrder) {
+      window.ArtatixSync.saveOrder({
+        eventName: 'A Gala Mandopop Evening',
+        items: items.map(it => ({ name: it.nama, price: it.harga, qty: it.qty })),
+        subtotal: total,
+        totalQty: jumlahTiket
+      });
+    }
+  } catch {
+    toast('Gagal menyimpan data pesanan. Coba lagi.');
+    lanjutBtn.disabled = false;
+    lanjutBtn.innerHTML = BTN_NORMAL;
+    loadingEl.classList.remove('active');
+    navigating = false;
+    return;
+  }
+  const pemegangText = hData.length
+    ? hData.map(h => `#${h.tiket}: ${h.nama} | ${h.email} | ${h.wa}`).join('\n')
+    : 'Hanya 1 tiket (sama dengan pemesan)';
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 5000);
+    await fetch('https://formspree.io/f/mojojdpl', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        nama: namaEl.value,
+        identitas: identitasEl.value,
+        nomor_id: nomorIdEl.value,
+        email: emailEl.value,
+        whatsapp: waEl.value,
+        alamat: alamatEl.value,
+        pemegang_tiket: pemegangText,
+        jenis_tiket: jenisTiketText,
+        jumlah_tiket: jumlahTiket,
+        total_bayar: total
+      }),
+      signal: controller.signal
+    });
+    clearTimeout(timeoutId);
+  } catch {}
+
+  submitTimer = setTimeout(() => fadeTo('qris.html'), 1500);
+}
+
+if (!items.length || !jumlahTiket || !Number.isFinite(total) || total <= 0) {
+  toast('Data tiket tidak ditemukan atau tidak valid. Silakan pilih tiket kembali.');
+  lanjutBtn.disabled = true;
+  setTimeout(() => { location.replace('tiket.html'); }, 1400);
+  return;
+}
+
+renderSummary();
+restoreDraft();
+
+[namaEl, identitasEl, nomorIdEl, emailEl, waEl, alamatEl].forEach(el => {
+  el.addEventListener('input', saveDraft);
+  el.addEventListener('change', saveDraft);
+});
+
+[namaEl, emailEl, waEl].forEach(el => el.addEventListener('input', syncSame));
+
+holderContainer.addEventListener('input', saveHoldersDraft);
+holderContainer.addEventListener('change', e => {
+  if (e.target.classList.contains('same-pemesan')) {
+    const card = e.target.closest('.holder-card');
+    const locked = e.target.checked;
+    toggleRO(card, locked);
+    if (locked) {
+      card.querySelector('.h-nama').value = namaEl.value;
+      card.querySelector('.h-email').value = emailEl.value;
+      card.querySelector('.h-wa').value = waEl.value;
+    }
+  }
+  saveHoldersDraft();
+});
+
+generateHolders(jumlahTiket);
+syncSame();
+
+$('backHome').addEventListener('click', e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+  e.preventDefault();
+  fadeTo('index.html');
+});
+
+lanjutBtn.addEventListener('click', async () => {
+  if (navigating) return;
+  if (!items.length || !jumlahTiket) {
+    toast('Belum ada tiket dipilih. Mengarahkan ke halaman tiket...');
+    setTimeout(() => fadeTo('tiket.html'), 1200);
+    return;
+  }
+  if (!validatePemesan()) {
+    toast('Mohon lengkapi semua data wajib (kolom merah).');
+    scrollToError(document);
+    return;
+  }
+  const holderResult = validateHolders();
+  if (!holderResult.ok) {
+    toast('Mohon lengkapi data pemegang tiket (kolom merah).');
+    scrollToError(holderContainer);
+    return;
+  }
+  if (!setuju1El.checked || !setuju2El.checked) {
+    toast('Harap centang seluruh kotak persetujuan.');
+    return;
+  }
+  await submitOrder(holderResult.data);
+});
+
+window.addEventListener('pageshow', e => {
+  if (!e.persisted) return;
+  document.body.classList.remove('fade-out');
+  clearTimeout(submitTimer);
+  navigating = false;
+  loadingEl.classList.remove('active');
+  lanjutBtn.disabled = false;
+  lanjutBtn.innerHTML = BTN_NORMAL;
+});
+})();
+</script>
+</body>
+</html>
